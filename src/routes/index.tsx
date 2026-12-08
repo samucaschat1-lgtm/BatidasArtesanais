@@ -125,13 +125,13 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
           <source media={MOBILE_HERO_MEDIA} type="image/avif" srcSet={MOBILE_HERO_SOURCES} sizes="90vw" />
           <OptimizedImage sizes="(max-width: 520px) 90vw, 560px" className="hero-mockup" src="/Mockup Rústico da Biblioteca de Cachaças.webp" width="1254" height="1254" fetchPriority="high" decoding="async" alt="Capa da biblioteca digital de receitas artesanais" />
         </picture>
-        <p className="lead"><strong>+300 receitas prontas para imprimir ou consultar no celular — para o churrasco, a ceia de Natal e o Réveillon.</strong> No Premium, você ainda recebe <strong>200 videoaulas para acompanhar cada passo do preparo</strong> e <strong>5 bônus exclusivos</strong>.</p>
+        <p className="lead"><strong>+300 receitas prontas para imprimir ou consultar no celular — para o churrasco, a ceia de Natal e o Réveillon.</strong> No Kit Festas (Premium), você ainda recebe <strong>200 videoaulas para acompanhar cada passo do preparo</strong> e <strong>5 bônus exclusivos</strong>.</p>
         <ul className="checks">
           <li>Cachaças artesanais com frutas e especiarias</li><li>Batidas cremosas de coco, morango e maracujá</li><li>Licores artesanais, como o de laranja com especiarias</li><li>Material digital para consultar no celular ou imprimir</li>
         </ul>
         
           <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO ACESSAR AGORA</a>
-          <a className="cta cta-premium" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O PREMIUM POR R$29,90</a>
+          <a className="cta cta-premium" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a>
           <p className="social-proof">Sirva uma cachaça de frutas no churrasco, prepare uma batida cremosa para a ceia de Natal ou um licor para brindar no Réveillon.</p>
           <p className="purchase-assurance">🔒 Pagamento seguro pelo GGCheckout · 📱 Material 100% digital · ✓ Garantia de 7 dias</p>
           <div className="micro trust-micro">
@@ -222,7 +222,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
       <section className="bonus dark-section bonus-luxe" id="bonus-premium" aria-labelledby="bonus-luxe-title">
         <div className="bonus-luxe__wrap">
           <header className="bonus-luxe__header">
-            <div className="bonus-luxe__eyebrow"><span aria-hidden="true">✦</span> EXCLUSIVO DO PLANO PREMIUM <span aria-hidden="true">✦</span></div>
+            <div className="bonus-luxe__eyebrow"><span aria-hidden="true">✦</span> EXCLUSIVO DO KIT FESTAS — PLANO PREMIUM <span aria-hidden="true">✦</span></div>
             <h2 id="bonus-luxe-title">5 bônus para preparar, conservar e servir suas bebidas</h2>
             <p>Mais ideias, cuidados e técnicas para preparar tudo em casa.</p>
           </header>
@@ -243,9 +243,9 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
           <div className="bonus-luxe__footer">
             <div className="bonus-luxe__footer-copy">
               <span className="bonus-luxe__gift" aria-hidden="true">🎁</span>
-              <div><strong>Os 5 bônus já estão no Premium</strong><span>Conteúdo extra para deixar seu kit mais completo.</span></div>
+              <div><strong>Os 5 bônus já estão no Kit Festas</strong><span>Conteúdo extra para deixar seu kit mais completo.</span></div>
             </div>
-            <a className="cta bonus-luxe__cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O PREMIUM POR R$29,90</a>
+            <a className="cta bonus-luxe__cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a>
           </div>
         </div>
       </section>
@@ -253,17 +253,18 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
       <section className="offer section offer-plans-refresh" id="oferta">
         <div className="section-kicker">ESCOLHA SUA VERSÃO</div>
         <h2>Escolha o plano que combina com você</h2>
-        <p className="offer-intro">Os dois planos incluem a mesma coleção de cachaças artesanais, batidas cremosas e licores. Escolha quantas videoaulas quer acompanhar.</p>
+        <p className="offer-intro">Os dois planos incluem a mesma coleção de cachaças artesanais, batidas cremosas e licores. O Premium é o Kit Festas de Natal/Réveillon: a seleção para o churrasco, a ceia de Natal e o Réveillon, com 200 videoaulas e 5 bônus exclusivos.</p>
         <div className="plans">
           <article className="plan featured" id="premium" aria-label="Plano Premium por R$29,90">
-            <div className="badge">⭐ MAIS VANTAJOSO • PREMIUM COMPLETO</div>
+            <div className="badge">⭐ MAIS VANTAJOSO • KIT FESTAS DE NATAL/RÉVEILLON</div>
             <div className="hero-visual premium-plan-art">
               <OptimizedImage className="premium-plan-art__image" sizes="(max-width: 520px) calc(100vw - 72px), 500px" src={PREMIUM_ART} alt="Kit Premium de receitas artesanais com cinco bônus" loading="lazy" decoding="async"/>
             </div>
-            <h3>PLANO PREMIUM</h3>
-            <p className="plan-subtitle">+300 receitas, 200 videoaulas e 5 bônus exclusivos</p>
+            <h3>PLANO PREMIUM — KIT FESTAS</h3>
+            <p className="plan-subtitle">Kit Festas de Natal/Réveillon: +300 receitas, 200 videoaulas e 5 bônus exclusivos</p>
             <div className="plan-premium-benefit">🎁 5 BÔNUS EXCLUSIVOS INCLUSOS</div>
             <ul className="checks">
+              <li><strong>Seleção para o churrasco, a ceia de Natal e o Réveillon</strong></li>
               <li><strong>Mais de 300 receitas</strong> de cachaças artesanais, batidas cremosas e licores</li>
               <li><strong>200 videoaulas</strong> passo a passo — 120 aulas a mais que o Básico</li>
               <li><strong>5 bônus exclusivos:</strong> higiene e conservação, precificação, drinks, madeiras e harmonização. <a className="plan-bonus-link" href="#bonus-premium">Ver todos os bônus</a></li>
@@ -272,7 +273,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
             </ul>
             <div className="price">R$29,90</div>
             <p className="purchase-assurance">Pagamento único · Acesso digital após confirmação · Garantia de 7 dias</p>
-            <a className="cta plan-choice-cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O PREMIUM POR R$29,90</a>
+            <a className="cta plan-choice-cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a>
           </article>
           <article className="plan simple" id="basico" aria-label="Plano Básico por R$14,90">
             <h3>PLANO BÁSICO</h3>
@@ -326,7 +327,7 @@ function FAQ() {
   const items = [
     ["Preciso ter experiência para acompanhar?","Não. As receitas e as videoaulas passo a passo ajudam você a acompanhar o preparo, mesmo começando do zero."],
     ["Quais sabores vou encontrar?","Nos dois planos você encontra cachaças artesanais com frutas, batidas cremosas como as de coco e maracujá e licores como o de laranja com especiarias."],
-    ["Qual a diferença entre Básico e Premium?","O Básico de R$14,90 inclui mais de 300 receitas e 80 videoaulas passo a passo. O Premium de R$29,90 inclui as mesmas receitas, 200 videoaulas no total e cinco bônus exclusivos. Ambos são digitais e têm pagamento único."],
+    ["Qual a diferença entre Básico e Premium?","O Básico de R$14,90 inclui mais de 300 receitas e 80 videoaulas passo a passo. O Premium — Kit Festas de Natal/Réveillon — de R$29,90 inclui as mesmas receitas, 200 videoaulas no total e cinco bônus exclusivos. Ambos são digitais e têm pagamento único."],
     ["Vou receber garrafas ou um livro físico?","Não. O produto é 100% digital."],
     ["Como recebo o material?","Após a confirmação do pagamento, o GGCheckout envia o link de acesso para o e-mail usado na compra. Com esse link você entra na área de membros (/membros) e consulta as receitas e videoaulas no celular ou no computador."],
     ["Não recebi o acesso. O que faço?","Confira a caixa de spam do e-mail usado na compra. Se não encontrar o e-mail com o link de acesso, fale com o suporte — os dados de contato estão no rodapé desta página — informando o e-mail usado na compra."],
