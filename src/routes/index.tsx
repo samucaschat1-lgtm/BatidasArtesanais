@@ -70,6 +70,14 @@ function XmasGarland() {
   );
 }
 
+function XmasDivider() {
+  return (
+    <div aria-hidden="true" style={{ textAlign: "center", color: "#c9a227", fontSize: 15, letterSpacing: ".4em", margin: "0 auto 18px" }}>
+      🎄 ✨ ⭐ 🎄 ✨ ⭐
+    </div>
+  );
+}
+
 function Index() {
   const [basicCheckout, setBasicCheckout] = useState(CHECKOUT_BASIC);
 
@@ -170,7 +178,8 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
           </div>
       </section>
 
-      <section className="dark-section preview" id="batidas">
+      <section className="dark-section preview" id="batidas" style={{ borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
+        <XmasGarland />
         <div className="section-kicker">POR DENTRO DA BIBLIOTECA</div>
         <h2>Comece pelas cachaças artesanais com frutas</h2>
         <a className="text-link" href="#oferta">Ver os planos</a>
@@ -180,7 +189,8 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>QUERO AS +300 RECEITAS POR R$14,90</a>
       </section>
 
-      <section className="how section">
+      <section className="how section" style={{ background: "linear-gradient(180deg,#fdf6e3,#f3ead2)", borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
+        <XmasDivider />
         <div className="section-kicker">O QUE VOCÊ VAI PREPARAR</div><h2>Cachaças artesanais, batidas cremosas e licores</h2>
         <div className="steps">
           {[
@@ -192,6 +202,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
             ["Refresco Tropical Festivo com Maracujá-6.webp","Drinks diferentes","Receitas criativas com cachaça para surpreender em cada ocasião."]
           ].map(([photo,title,text])=><article key={title}><OptimizedImage sizes="150px" className="step-photo" src={"/"+encodeURIComponent(photo)} alt={title} width="320" height="320" loading="lazy" decoding="async" /><h3>{title}</h3><p>{text}</p></article>)}
         </div>
+        <a className="cta" style={{ marginTop: 28 }} href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO AS +300 RECEITAS POR R$14,90</a>
       </section>
 
       <section className="festas section" style={{ background: "linear-gradient(180deg,#fdf6e3,#f3ead2 55%,#eef3e4)", borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
@@ -215,6 +226,9 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
       </section>
 
       <section className="preview section" aria-label="Receitas com frutas variadas">
+        <XmasDivider />
+        <div className="section-kicker" style={{ textAlign: "center" }}>PARA A CEIA E O RÉVEILLON</div>
+        <h2 style={{ textAlign: "center" }}>Frutas da estação para a mesa de festas</h2>
         <div className="marquee marquee-reverse preview-large" aria-label="Demonstração de receitas com frutas variadas">
           <div className="marquee-track">
             {[0, 1].flatMap(set => ([
@@ -232,10 +246,10 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO COMEÇAR AGORA — ACESSO IMEDIATO</a>
       </section>
 
-      <section className="risk section"><div className="section-kicker">SIMPLES DE ACESSAR E DE PREPARAR</div><h2>Assista, escolha a receita e prepare do seu jeito</h2><p>Use o celular para consultar as receitas e videoaulas ou imprima suas favoritas para acompanhar ingredientes e preparo na cozinha.</p><a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🍹 QUERO COMEÇAR AGORA</a></section>
+      <section className="risk section"><XmasDivider /><div className="section-kicker">SIMPLES DE ACESSAR E DE PREPARAR</div><h2>Assista, escolha a receita e prepare do seu jeito</h2><p>Use o celular para consultar as receitas e videoaulas ou imprima suas favoritas para acompanhar ingredientes e preparo na cozinha.</p><a className="cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a></section>
 
-      <section className="testimonials section">
-        <XmasGarland />
+      <section className="testimonials section" style={{ borderTop: "3px solid #c9a227" }}>
+        <XmasDivider />
         <div className="section-kicker">🎄 RESULTADOS COMPARTILHADOS ✨</div>
         <h2>Veja o que dizem sobre o material:</h2>
         <p>Confira os relatos de quem já recebeu a biblioteca de receitas — e já está preparando as festas.</p>
@@ -250,7 +264,8 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>👉 QUERO RECEBER MEU ACESSO AGORA</a>
       </section>
 
-      <section className="bonus dark-section bonus-luxe" id="bonus-premium" aria-labelledby="bonus-luxe-title" style={{ borderTop: "3px solid #c9a227" }}>
+      <section className="bonus dark-section bonus-luxe" id="bonus-premium" aria-labelledby="bonus-luxe-title" style={{ borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
+        <XmasDivider />
         <div className="bonus-luxe__wrap">
           <header className="bonus-luxe__header">
             <div className="bonus-luxe__eyebrow"><span aria-hidden="true">✦</span> EXCLUSIVO DO KIT FESTAS — PLANO PREMIUM <span aria-hidden="true">✦</span></div>
@@ -281,7 +296,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         </div>
       </section>
 
-      <section className="offer section offer-plans-refresh" id="oferta">
+      <section className="offer section offer-plans-refresh" id="oferta" style={{ background: "linear-gradient(180deg,#fdf6e3,#f7e8c8)", borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
         <XmasGarland />
         <div className="section-kicker">ESCOLHA SUA VERSÃO</div>
         <h2>Escolha o plano que combina com você</h2>
@@ -329,7 +344,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
 
 
       <FAQ />
-      <section className="final-cta" style={{ background: "linear-gradient(180deg,#14301f,#0f2417)", borderTop: "3px solid #c9a227" }}><XmasGarland /><h2>🎄 Qual vai ser a primeira receita na sua casa?</h2><p style={{ color: "#ffd76a", fontWeight: 700, margin: "0 auto 22px", maxWidth: 640 }}>✨ Natal • Réveillon • Churrasco — garanta o Kit Festas antes de 31/12 ✨</p><a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO ACESSO ÀS +300 RECEITAS</a><small className="cta-note">Compra segura • Pagamento único • Pix ou cartão</small></section>
+      <section className="final-cta" style={{ background: "linear-gradient(180deg,#14301f,#0f2417)", borderTop: "3px solid #c9a227" }}><XmasGarland /><h2>🎄 Qual vai ser a primeira receita na sua casa?</h2><p style={{ color: "#ffd76a", fontWeight: 700, margin: "0 auto 22px", maxWidth: 640 }}>✨ Natal • Réveillon • Churrasco — garanta o Kit Festas antes de 31/12 ✨</p><a className="cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a><small className="cta-note">Compra segura • Pagamento único • Pix ou cartão</small></section>
       <div aria-hidden="true" style={{ textAlign: "center", color: "#c9a227", fontSize: 16, letterSpacing: ".4em", padding: "10px 20px 0" }}>🎄 ✨ ⭐ 🎄 ✨ ⭐</div>
       <section className="legal section" id="termos" style={{ paddingTop: 26, paddingBottom: 26 }}>
         <h2>Termos de uso</h2>
@@ -339,7 +354,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <h2>Política de privacidade</h2>
         <p>Seus dados são usados apenas para processar a compra e liberar o acesso ao material.</p>
       </section>
-      <footer>
+      <footer style={{ borderTop: "3px solid #c9a227" }}>
         <div className="footer-support">
           <strong>Suporte</strong>
           <p>E-mail de suporte: [a preencher pelo dono]</p>
@@ -371,6 +386,7 @@ function FAQ() {
   ];
   return (
     <section className="faq section">
+      <XmasDivider />
       <div className="section-kicker">DÚVIDAS FREQUENTES</div>
       <h2>Perguntas frequentes</h2>
       {items.map(([q, a]) => (
