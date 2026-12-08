@@ -2602,3 +2602,38 @@ body{background:radial-gradient(circle at 8% 4%,#fff9ef,transparent 28%),radial-
     height: 170px;
   }
 }
+
+/* Desktop (>=1024px): fundos das secoes em largura total.
+   Causa do bug: .hero (max-width:1120px) e .section (max-width:1050px)
+   sao caixas centralizadas com fundo proprio (gradiente inline no TSX)
+   - fora delas aparecia o fundo claro do body nas laterais.
+   .dark-section, .final-cta, .topbar e o rodape ja eram full-bleed
+   (sem max-width). Mobile (<=850px) nao e tocado por este bloco. */
+@media (min-width: 1024px) {
+  .cacha-page.cacha-page .hero,
+  .cacha-page.cacha-page .section {
+    max-width: none !important;
+    width: 100%;
+  }
+  /* Conteudo interno continua centralizado, so mais largo (1280px) */
+  .cacha-page.cacha-page .how .steps {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cacha-page.cacha-page .festas .steps {
+    max-width: 1280px !important;
+  }
+  .cacha-page.cacha-page .offer-plans-refresh .plans {
+    max-width: 1280px !important;
+  }
+  .cacha-page.cacha-page .bonus-luxe__wrap,
+  .cacha-page.cacha-page .bonus-luxe__grid,
+  .cacha-page.cacha-page .bonus-luxe__footer {
+    max-width: 1280px;
+  }
+  /* Excecao: FAQ continua estreito (850px) para legibilidade */
+  .cacha-page.cacha-page .faq.section {
+    max-width: 850px !important;
+  }
+}
