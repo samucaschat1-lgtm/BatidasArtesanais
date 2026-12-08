@@ -2,7 +2,6 @@ import { responsiveSource } from "../lib/responsive-source";
 import { createFileRoute } from "@tanstack/react-router";
 import { memo, useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { OptimizedImage } from "../components/optimized-image";
-import * as Dialog from "@radix-ui/react-dialog";
 import { getTrackedCheckoutUrl } from "../lib/checkout-tracking";
 
 const IMG = "/assets/optimized-v1/";
@@ -22,10 +21,10 @@ export const Route = createFileRoute("/")({
       { rel: "preload", as: "image", media: "(width > 520px)", type: "image/webp", imageSrcSet: responsiveSource("/Mockup Rústico da Biblioteca de Cachaças.webp"), imageSizes: "(max-width: 520px) 90vw, 560px", href: "/Mockup Rústico da Biblioteca de Cachaças.webp", fetchPriority: "high" },
     ],
     meta: [
-      { title: "+300 Receitas de Cachaças Artesanais, Batidas Cremosas e Licores" },
-      { name: "description", content: "Mais de 300 receitas de cachaças artesanais, batidas cremosas e licores para preparar em casa. Básico com 80 videoaulas; Premium com 200 videoaulas e cinco bônus exclusivos." },
-      { property: "og:title", content: "+300 Receitas de Cachaças Artesanais, Batidas Cremosas e Licores" },
-      { property: "og:description", content: "Aprenda a preparar cachaças com frutas, batidas cremosas e licores em casa com receitas e videoaulas." },
+      { title: "+300 Receitas de Cachaças Artesanais, Batidas Cremosas e Licores para o churrasco, a ceia e o Réveillon" },
+      { name: "description", content: "Mais de 300 receitas de cachaças artesanais, batidas cremosas e licores para o churrasco, a ceia de Natal e o Réveillon. Básico com 80 videoaulas; Premium com 200 videoaulas e cinco bônus exclusivos." },
+      { property: "og:title", content: "+300 Receitas de Cachaças Artesanais, Batidas Cremosas e Licores para o churrasco, a ceia e o Réveillon" },
+      { property: "og:description", content: "Aprenda a preparar cachaças com frutas, batidas cremosas e licores em casa para o churrasco, a ceia de Natal e o Réveillon." },
       { property: "og:type", content: "website" },
     ],
   }),
@@ -61,14 +60,10 @@ function TodayOffer() {
   return <div className="topbar">🥃 OFERTA ESPECIAL APENAS PARA HOJE{date ? `, ${date}` : ""}</div>;
 }
 
-const CHECKOUT_PREMIUM_UPGRADE = "https://ggcheckout.app/checkout/v5/OUw0ZukdRUiMvA1DYVk2";
-
 function Index() {
-  const [upgradeOpen, setUpgradeOpen] = useState(false);
   const [basicCheckout, setBasicCheckout] = useState(CHECKOUT_BASIC);
 
   const [premiumCheckout, setPremiumCheckout] = useState(CHECKOUT_PREMIUM);
-  const [upgradeCheckout, setUpgradeCheckout] = useState(CHECKOUT_PREMIUM_UPGRADE);
 
   const preparedLinks = useRef({ search: "", urls: new Set<string>() });
   const prepareUrl = useCallback((url: string, source?: string) => {
@@ -83,7 +78,6 @@ function Index() {
   useEffect(() => {
     setBasicCheckout(prepareUrl(CHECKOUT_BASIC));
     setPremiumCheckout(prepareUrl(CHECKOUT_PREMIUM));
-    setUpgradeCheckout(prepareUrl(CHECKOUT_PREMIUM_UPGRADE));
   }, [prepareUrl]);
 
   const prepareCheckout = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
@@ -122,57 +116,18 @@ function Index() {
     };
   }, []);
 
-  const offerPremium = useCallback((event: MouseEvent<HTMLAnchorElement>) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-      prepareCheckout(event);
-      return;
-    }
-    event.preventDefault();
-    // Capture the click before checkout pixels intercept it at the link.
-    // Only the final checkout choice should be tracked as InitiateCheckout.
-    event.stopPropagation();
-    const checkout = event.currentTarget.href;
-    if (checkout !== basicCheckout) preparedLinks.current.urls.clear();
-    setBasicCheckout(checkout);
-    setUpgradeCheckout(prepareUrl(CHECKOUT_PREMIUM_UPGRADE, checkout));
-    setUpgradeOpen(true);
-  }, [basicCheckout, prepareCheckout, prepareUrl]);
-
   return (
     <main className="cacha-page">
-      <Dialog.Root open={upgradeOpen} onOpenChange={setUpgradeOpen}>
-        <Dialog.Portal>
-          <Dialog.Overlay className="upgrade-overlay" style={{ backdropFilter: "none" }} />
-          <Dialog.Content className="upgrade-modal">
-            <Dialog.Close className="upgrade-close" aria-label="Fechar oferta">×</Dialog.Close>
-            <div className="upgrade-kicker">✦ UMA OPÇÃO MAIS COMPLETA</div>
-            <Dialog.Title className="upgrade-title">Leve o Premium por <span>apenas R$17,90</span></Dialog.Title>
-            <Dialog.Description className="upgrade-description">Por mais R$7,90 em relação ao Básico, receba as +300 receitas de cachaças artesanais, batidas cremosas e licores, 200 videoaulas passo a passo — 120 aulas a mais que o Básico — e cinco bônus exclusivos.</Dialog.Description>
-            <div className="upgrade-package">
-              <OptimizedImage sizes="145px" src={PREMIUM_ART} loading="eager" alt="Kit digital Premium com mais de 300 receitas, 200 videoaulas e cinco bônus" />
-              <div className="upgrade-summary"><strong>+300 receitas<br />200 videoaulas<br />+ 5 bônus exclusivos</strong><span>Material 100% digital</span></div>
-            </div>
-            <ul className="upgrade-benefits">
-              {bonuses.map(([, , title]) => <li key={title}><span aria-hidden="true">✓</span>{title}</li>)}
-            </ul>
-            <div className="upgrade-price"><span>Premium na página: <s>R$24,90</s></span><strong>R$17,90</strong><small>Valor total • Pagamento único</small></div>
-            <a className="upgrade-accept" href={upgradeCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>QUERO O PREMIUM POR R$17,90 <span aria-hidden="true">→</span></a>
-            <a className="upgrade-decline" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>Continuar com o Básico por R$10,00</a>
-            <p className="upgrade-trust">🔒 Compra segura · Acesso após o pagamento · Garantia de 7 dias</p>
-          </Dialog.Content>
-        </Dialog.Portal>
-      </Dialog.Root>
-      <OfferContent basicCheckout={basicCheckout} premiumCheckout={premiumCheckout} offerPremium={offerPremium} prepareCheckout={prepareCheckout} />
+      <OfferContent basicCheckout={basicCheckout} premiumCheckout={premiumCheckout} prepareCheckout={prepareCheckout} />
     </main>
   );
 }
 
 type CheckoutClick = (event: MouseEvent<HTMLAnchorElement>) => void;
 
-const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout, offerPremium, prepareCheckout }: {
+const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout, prepareCheckout }: {
   basicCheckout: string;
   premiumCheckout: string;
-  offerPremium: CheckoutClick;
   prepareCheckout: CheckoutClick;
 }) {
   return (
@@ -181,18 +136,18 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
 
       <section className="hero">
         <div className="eyebrow">BIBLIOTECA DE CACHAÇAS ARTESANAIS</div>
-        <h1><em>+300 Receitas de Cachaças Artesanais, Batidas Cremosas e Licores</em> <span>para preparar em casa</span></h1>
+        <h1><em>+300 Receitas de Cachaças Artesanais, Batidas Cremosas e Licores</em> <span>para o churrasco, a ceia e o Réveillon</span></h1>
         <picture style={{ display: "contents" }}>
           <source media={MOBILE_HERO_MEDIA} type="image/avif" srcSet={MOBILE_HERO_SOURCES} sizes="90vw" />
           <OptimizedImage sizes="(max-width: 520px) 90vw, 560px" className="hero-mockup" src="/Mockup Rústico da Biblioteca de Cachaças.webp" width="1254" height="1254" fetchPriority="high" decoding="async" alt="Capa da biblioteca digital de receitas artesanais" />
         </picture>
-        <p className="lead"><strong>+300 receitas prontas para imprimir ou consultar no celular.</strong> No Premium, você ainda recebe <strong>200 videoaulas para acompanhar cada passo do preparo</strong> e <strong>5 bônus exclusivos</strong>.</p>
+        <p className="lead"><strong>+300 receitas prontas para imprimir ou consultar no celular — para o churrasco, a ceia de Natal e o Réveillon.</strong> No Premium, você ainda recebe <strong>200 videoaulas para acompanhar cada passo do preparo</strong> e <strong>5 bônus exclusivos</strong>.</p>
         <ul className="checks">
           <li>Cachaças artesanais com frutas e especiarias</li><li>Batidas cremosas de coco, morango e maracujá</li><li>Licores artesanais, como o de laranja com especiarias</li><li>Material digital para consultar no celular ou imprimir</li>
         </ul>
         
-          <a className="cta" href={basicCheckout} onClickCapture={offerPremium} onAuxClickCapture={prepareCheckout}>🥃 QUERO ACESSAR AGORA</a>
-          <p className="social-proof">Sirva uma cachaça de frutas no churrasco, prepare uma batida de coco para os amigos ou prepare um licor para servir depois do almoço.</p>
+          <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO ACESSAR AGORA</a>
+          <p className="social-proof">Sirva uma cachaça de frutas no churrasco, prepare uma batida cremosa para a ceia de Natal ou um licor para brindar no Réveillon.</p>
           <p className="purchase-assurance">🔒 Pagamento seguro pelo GGCheckout · 📱 Material 100% digital · ✓ Garantia de 7 dias</p>
           <div className="micro trust-micro">
             <span>📱 Digital no celular</span>
@@ -208,7 +163,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <div className="marquee carousel-cachacas"><div className="marquee-track">{[...Array(2)].flatMap((_,set)=>["carrossel-novo-1.webp","carrossel-novo-2.webp","carrossel-novo-3.webp","carrossel-novo-4.webp","carrossel-novo-5.webp","carrossel-novo-6.webp","carrossel-novo-7.webp"].map((photo,i)=><OptimizedImage key={"r"+set+i} sizes="(max-width: 520px) 190px, 260px" src={IMG+photo} alt={"Cachaça artesanal — foto "+(i+1)} loading="lazy" decoding="async" />))}</div></div>
         <h2>Uma prévia do que você vai receber</h2>
         <div className="marquee marquee-reverse preview-large"><div className="marquee-track">{[...Array(2)].flatMap((_,set)=>["previa-set23-6-800.webp","previa-set23-8-800.webp","previa-set23-10-800.webp","previa-set23-3-800.webp","previa-set23-5-800.webp","previa-set23-7-800.webp"].map((x,i)=><OptimizedImage key={"p"+set+i} sizes="(max-width: 520px) 210px, 280px" src={IMG+x} alt={"Prévia "+(i+1)} loading="lazy" decoding="async" />))}</div></div>
-        <a className="cta" href={basicCheckout} onClickCapture={offerPremium} onAuxClickCapture={prepareCheckout}>QUERO AS +300 RECEITAS POR R$10,00</a>
+        <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>QUERO AS +300 RECEITAS POR R$10,00</a>
       </section>
 
       <section className="how section">
@@ -223,6 +178,25 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
             ["Refresco Tropical Festivo com Maracujá-6.webp","Drinks diferentes","Receitas criativas com cachaça para surpreender em cada ocasião."]
           ].map(([photo,title,text])=><article key={title}><OptimizedImage sizes="150px" className="step-photo" src={"/"+encodeURIComponent(photo)} alt={title} width="320" height="320" loading="lazy" decoding="async" /><h3>{title}</h3><p>{text}</p></article>)}
         </div>
+      </section>
+
+      <section className="festas section">
+        <div className="section-kicker">PARA AS FESTAS DE FIM DE ANO</div>
+        <h2>Um drink certo para cada momento das festas</h2>
+        <p>As mesmas +300 receitas, organizadas para você não perder tempo na hora de servir.</p>
+        <div className="steps">
+          <article><h3>🍖 No churrasco</h3><p>Cachaças com frutas e caipirinhas para servir geladas com os amigos.</p></article>
+          <article><h3>🎄 Na ceia de Natal</h3><p>Batidas cremosas de coco, morango e maracujá para a mesa da ceia.</p></article>
+          <article><h3>🥂 No Réveillon</h3><p>Licores artesanais e drinks diferentes para o brinde da virada.</p></article>
+        </div>
+        <article className="sample-recipe">
+          <div className="section-kicker">AMOSTRA GRÁTIS — RECEITA DO MATERIAL</div>
+          <h3>Batida cremosa de coco</h3>
+          <p><strong>Ingredientes:</strong> 1 lata de leite condensado, 1 medida da lata de cachaça, 1 vidro de leite de coco (200 ml) e gelo a gosto.</p>
+          <p><strong>Modo de preparo:</strong> bata tudo no liquidificador por 1 minuto, até ficar cremoso. Sirva gelado, em copos pequenos.</p>
+          <p>Essa é uma das +300 receitas da biblioteca — no material completo você encontra as medidas exatas e as variações com morango, maracujá e outros sabores.</p>
+        </article>
+        <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO AS +300 RECEITAS POR R$10,00</a>
       </section>
 
       <section className="preview section" aria-label="Receitas com frutas variadas">
@@ -240,10 +214,10 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
              ] as const).map(([file, name]) => <OptimizedImage key={set + file} src={IMG + "receita-frutas-" + file + ".webp"} alt={set === 0 ? "Receita de cachaça de " + name : ""} aria-hidden={set === 1 ? true : undefined} sizes="(max-width: 520px) 232px, 329px" loading="lazy" decoding="async" />))}
           </div>
         </div>
-        <a className="cta" href={basicCheckout} onClickCapture={offerPremium} onAuxClickCapture={prepareCheckout}>🥃 QUERO COMEÇAR AGORA — ACESSO IMEDIATO</a>
+        <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO COMEÇAR AGORA — ACESSO IMEDIATO</a>
       </section>
 
-      <section className="risk section"><div className="section-kicker">SIMPLES DE ACESSAR E DE PREPARAR</div><h2>Assista, escolha a receita e prepare do seu jeito</h2><p>Use o celular para consultar as receitas e videoaulas ou imprima suas favoritas para acompanhar ingredientes e preparo na cozinha.</p><a className="cta" href={basicCheckout} onClickCapture={offerPremium} onAuxClickCapture={prepareCheckout}>🍹 QUERO COMEÇAR AGORA</a></section>
+      <section className="risk section"><div className="section-kicker">SIMPLES DE ACESSAR E DE PREPARAR</div><h2>Assista, escolha a receita e prepare do seu jeito</h2><p>Use o celular para consultar as receitas e videoaulas ou imprima suas favoritas para acompanhar ingredientes e preparo na cozinha.</p><a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🍹 QUERO COMEÇAR AGORA</a></section>
 
       <section className="testimonials section">
         <div className="section-kicker">RESULTADOS COMPARTILHADOS</div>
@@ -256,7 +230,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
             </article>)}
           </div>
         </div>
-        <a className="cta" href={basicCheckout} onClickCapture={offerPremium} onAuxClickCapture={prepareCheckout}>👉 QUERO RECEBER MEU ACESSO AGORA</a>
+        <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>👉 QUERO RECEBER MEU ACESSO AGORA</a>
       </section>
 
       <section className="bonus dark-section bonus-luxe" id="bonus-premium" aria-labelledby="bonus-luxe-title">
@@ -285,7 +259,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
               <span className="bonus-luxe__gift" aria-hidden="true">🎁</span>
               <div><strong>Os 5 bônus já estão no Premium</strong><span>Conteúdo extra para deixar seu kit mais completo.</span></div>
             </div>
-            <a className="cta bonus-luxe__cta" href={basicCheckout} onClickCapture={offerPremium} onAuxClickCapture={prepareCheckout}>🥃 QUERO ACESSAR AGORA</a>
+            <a className="cta bonus-luxe__cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO ACESSAR AGORA</a>
           </div>
         </div>
       </section>
@@ -326,7 +300,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
             </ul>
             <div className="price">R$10,00</div>
             <p className="purchase-assurance">Pagamento único · Acesso digital após confirmação · Garantia de 7 dias</p>
-            <a className="cta plan-choice-cta" href={basicCheckout} onClickCapture={offerPremium} onAuxClickCapture={prepareCheckout}>🥃 QUERO O BÁSICO POR R$10</a>
+            <a className="cta plan-choice-cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO O BÁSICO POR R$10</a>
           </article>
         </div>
       </section>
@@ -335,10 +309,10 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
 
 
       <FAQ />
-      <section className="final-cta"><h2>Qual vai ser a primeira receita na sua casa?</h2><a className="cta" href={basicCheckout} onClickCapture={offerPremium} onAuxClickCapture={prepareCheckout}>🥃 QUERO ACESSO ÀS +300 RECEITAS</a><small className="cta-note">Compra segura • Pix ou cartão em até 5x</small></section>
+      <section className="final-cta"><h2>Qual vai ser a primeira receita na sua casa?</h2><a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO ACESSO ÀS +300 RECEITAS</a><small className="cta-note">Compra segura • Pix ou cartão em até 5x</small></section>
       <footer>© 2026 — Receitas de Cachaças Artesanais, Batidas Cremosas e Licores<br/><small>Material digital educacional destinado a maiores de 18 anos. Aprecie com moderação.</small></footer>
 
-      <a className="fixed-buy-bar" href={basicCheckout} onClickCapture={offerPremium} onAuxClickCapture={prepareCheckout} aria-label="Comprar o kit com +300 receitas por R$10,00">
+      <a className="fixed-buy-bar" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout} aria-label="Comprar o kit com +300 receitas por R$10,00">
         <span className="fixed-buy-label">🥃 QUERO O BÁSICO — R$10</span>
         <small>Pagamento único • Pix ou cartão</small>
       </a>
