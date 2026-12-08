@@ -2587,3 +2587,18 @@ body{background:radial-gradient(circle at 8% 4%,#fff9ef,transparent 28%),radial-
     padding: 22px 16px !important;
   }
 }
+
+/* Festas: foto do drink no topo de cada quadro (churrasco / ceia / Réveillon). */
+.festas .festa-photo {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 0 auto 14px;
+}
+@media (max-width: 850px) {
+  .festas .festa-photo {
+    height: 170px;
+  }
+}
