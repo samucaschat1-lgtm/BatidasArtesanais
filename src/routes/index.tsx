@@ -163,7 +163,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <div className="marquee carousel-cachacas"><div className="marquee-track">{[...Array(2)].flatMap((_,set)=>["carrossel-novo-1.webp","carrossel-novo-2.webp","carrossel-novo-3.webp","carrossel-novo-4.webp","carrossel-novo-5.webp","carrossel-novo-6.webp","carrossel-novo-7.webp"].map((photo,i)=><OptimizedImage key={"r"+set+i} sizes="(max-width: 520px) 190px, 260px" src={IMG+photo} alt={"Cachaça artesanal — foto "+(i+1)} loading="lazy" decoding="async" />))}</div></div>
         <h2>Uma prévia do que você vai receber</h2>
         <div className="marquee marquee-reverse preview-large"><div className="marquee-track">{[...Array(2)].flatMap((_,set)=>["previa-set23-6-800.webp","previa-set23-8-800.webp","previa-set23-10-800.webp","previa-set23-3-800.webp","previa-set23-5-800.webp","previa-set23-7-800.webp"].map((x,i)=><OptimizedImage key={"p"+set+i} sizes="(max-width: 520px) 210px, 280px" src={IMG+x} alt={"Prévia "+(i+1)} loading="lazy" decoding="async" />))}</div></div>
-        <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>QUERO AS +300 RECEITAS POR R$10,00</a>
+        <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>QUERO AS +300 RECEITAS POR R$14,90</a>
       </section>
 
       <section className="how section">
@@ -196,7 +196,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
           <p><strong>Modo de preparo:</strong> bata tudo no liquidificador por 1 minuto, até ficar cremoso. Sirva gelado, em copos pequenos.</p>
           <p>Essa é uma das +300 receitas da biblioteca — no material completo você encontra as medidas exatas e as variações com morango, maracujá e outros sabores.</p>
         </article>
-        <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO AS +300 RECEITAS POR R$10,00</a>
+        <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO AS +300 RECEITAS POR R$14,90</a>
       </section>
 
       <section className="preview section" aria-label="Receitas com frutas variadas">
@@ -269,7 +269,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <h2>Escolha o plano que combina com você</h2>
         <p className="offer-intro">Os dois planos incluem a mesma coleção de cachaças artesanais, batidas cremosas e licores. Escolha quantas videoaulas quer acompanhar.</p>
         <div className="plans">
-          <article className="plan featured" id="premium" aria-label="Plano Premium por R$24,90">
+          <article className="plan featured" id="premium" aria-label="Plano Premium por R$29,90">
             <div className="badge">⭐ MAIS VANTAJOSO • PREMIUM COMPLETO</div>
             <div className="hero-visual premium-plan-art">
               <OptimizedImage className="premium-plan-art__image" sizes="(max-width: 520px) calc(100vw - 72px), 500px" src={PREMIUM_ART} alt="Kit Premium de receitas artesanais com cinco bônus" loading="lazy" decoding="async"/>
@@ -284,11 +284,11 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
               <li>Todo o conteúdo do Plano Básico</li>
               <li>Material 100% digital e garantia de 7 dias</li>
             </ul>
-            <div className="price">R$24,90</div>
+            <div className="price">R$29,90</div>
             <p className="purchase-assurance">Pagamento único · Acesso digital após confirmação · Garantia de 7 dias</p>
-            <a className="cta plan-choice-cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O PREMIUM POR R$24,90</a>
+            <a className="cta plan-choice-cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O PREMIUM POR R$29,90</a>
           </article>
-          <article className="plan simple" id="basico" aria-label="Plano Básico por R$10,00">
+          <article className="plan simple" id="basico" aria-label="Plano Básico por R$14,90">
             <h3>PLANO BÁSICO</h3>
             <p className="plan-subtitle">+300 receitas e 80 videoaulas passo a passo</p>
             <ul className="checks">
@@ -298,9 +298,9 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
               <li>Receitas para acessar no celular ou imprimir</li>
               <li>Material 100% digital</li>
             </ul>
-            <div className="price">R$10,00</div>
+            <div className="price">R$14,90</div>
             <p className="purchase-assurance">Pagamento único · Acesso digital após confirmação · Garantia de 7 dias</p>
-            <a className="cta plan-choice-cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO O BÁSICO POR R$10</a>
+            <a className="cta plan-choice-cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO O BÁSICO POR R$14,90</a>
           </article>
         </div>
       </section>
@@ -312,8 +312,8 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
       <section className="final-cta"><h2>Qual vai ser a primeira receita na sua casa?</h2><a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO ACESSO ÀS +300 RECEITAS</a><small className="cta-note">Compra segura • Pix ou cartão em até 5x</small></section>
       <footer>© 2026 — Receitas de Cachaças Artesanais, Batidas Cremosas e Licores<br/><small>Material digital educacional destinado a maiores de 18 anos. Aprecie com moderação.</small></footer>
 
-      <a className="fixed-buy-bar" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout} aria-label="Comprar o kit com +300 receitas por R$10,00">
-        <span className="fixed-buy-label">🥃 QUERO O BÁSICO — R$10</span>
+      <a className="fixed-buy-bar" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout} aria-label="Comprar o kit com +300 receitas por R$14,90">
+        <span className="fixed-buy-label">🥃 QUERO O BÁSICO — R$14,90</span>
         <small>Pagamento único • Pix ou cartão</small>
       </a>
     </>
@@ -324,7 +324,7 @@ function FAQ() {
   const items = [
     ["Preciso ter experiência para acompanhar?","Não. As receitas e as videoaulas passo a passo ajudam você a acompanhar o preparo, mesmo começando do zero."],
     ["Quais sabores vou encontrar?","Nos dois planos você encontra cachaças artesanais com frutas, batidas cremosas como as de coco e maracujá e licores como o de laranja com especiarias."],
-    ["Qual a diferença entre Básico e Premium?","O Básico de R$10 inclui mais de 300 receitas e 80 videoaulas passo a passo. O Premium de R$24,90 inclui as mesmas receitas, 200 videoaulas no total e cinco bônus exclusivos. Ambos são digitais e têm pagamento único."],
+    ["Qual a diferença entre Básico e Premium?","O Básico de R$14,90 inclui mais de 300 receitas e 80 videoaulas passo a passo. O Premium de R$29,90 inclui as mesmas receitas, 200 videoaulas no total e cinco bônus exclusivos. Ambos são digitais e têm pagamento único."],
     ["Vou receber garrafas ou um livro físico?","Não. O produto é 100% digital."],
     ["Como recebo o material?","Após a confirmação da compra, o acesso ao material é disponibilizado digitalmente."],
     ["Funciona no celular?","Sim. Você pode consultar as receitas e assistir às videoaulas pelo celular. As receitas também podem ser impressas."],
