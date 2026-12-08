@@ -72,6 +72,9 @@ function MembersArea() {
         </div>
       </header>
 
+      <div aria-hidden="true" style={{ textAlign: "center", background: "linear-gradient(90deg,#6d0f0f,#a4161a 50%,#6d0f0f)", color: "#fff8e1", borderBottom: "3px solid #c9a227", padding: "10px 16px", fontWeight: 800, fontSize: 14 }}>
+        🎄 Boas festas! ✨ Kit Festas de Natal/Réveillon
+      </div>
       <div className={`members-shell ${sidebarOpen ? "sidebar-open" : ""}`}>
         <aside className="members-sidebar">
           <nav>
@@ -96,7 +99,7 @@ function MembersArea() {
         <section className="members-content" id="inicio">
           <div className="members-welcome">
             <div>
-              <span className="members-kicker">BIBLIOTECA DIGITAL</span>
+              <span className="members-kicker">🎄 BIBLIOTECA DIGITAL — KIT FESTAS ✨</span>
               <h1>Olá, bem-vindo à sua área de membros! 🥃</h1>
               <p>Explore as +300 receitas de cachaças artesanais, batidas cremosas e licores, com videoaulas passo a passo. Consulte no celular ou imprima suas favoritas.</p>
               <p><strong>Acesso liberado após a confirmação do pagamento — o link chega no e-mail da compra.</strong></p>
@@ -156,7 +159,7 @@ function MembersArea() {
 
           <footer className="members-footer">
             <span>© 2026 Batidas Artesanais — Receitas de Cachaças Artesanais, Batidas Cremosas e Licores</span>
-            <div><a href="/">Voltar para a página de vendas</a><a href="/#termos">Termos</a><a href="/#privacidade">Privacidade</a></div>
+            <div><a href="/">Voltar para a página de vendas</a></div>
           </footer>
         </section>
       </div>
