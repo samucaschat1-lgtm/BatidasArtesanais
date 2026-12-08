@@ -3,52 +3,52 @@ import { useMemo, useState } from "react";
 
 export const Route = createFileRoute("/membros")({
   head: () => ({
-    links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&display=swap",
-      },
-    ],
     meta: [
-      { title: "Área de Membros | +5.000 Proyectos" },
+      { title: "Área de Membros | Batidas Artesanais" },
       {
         name: "description",
-        content: "Biblioteca de proyectos para fabricar, estudiar y vender.",
+        content: "Área de membros da Biblioteca de Cachaças Artesanais: +300 receitas, videoaulas e 5 bônus exclusivos.",
       },
     ],
   }),
   component: MembersArea,
 });
 
-const projects = [
-  { id: 1, title: "Parrilla Argentina Profesional", category: "Parrillas", tag: "POPULAR", image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=75" },
-  { id: 2, title: "Carretilla de Carga Reforzada", category: "Carretillas", tag: "NUEVO", image: "https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=900&q=75" },
-  { id: 3, title: "Mesa Industrial con Perfil Metálico", category: "Muebles", tag: "DESTACADO", image: "https://images.unsplash.com/photo-1538688423619-a81d3f23454b?auto=format&fit=crop&w=900&q=75" },
-  { id: 4, title: "Estantería Metálica Modular", category: "Muebles", tag: "POPULAR", image: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=900&q=75" },
-  { id: 5, title: "Portón Corredizo Moderno", category: "Portones", tag: "NUEVO", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=75" },
-  { id: 6, title: "Banco de Trabajo para Taller", category: "Taller", tag: "DESTACADO", image: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=75" },
-  { id: 7, title: "Soporte para Herramientas", category: "Taller", tag: "POPULAR", image: "https://images.unsplash.com/photo-1581147036324-c17ac41d8e0f?auto=format&fit=crop&w=900&q=75" },
-  { id: 8, title: "Barbacoa con Acabado Premium", category: "Parrillas", tag: "NUEVO", image: "https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=900&q=75" },
+const recipes = [
+  { id: 1, title: "Cachaça de maracujá", category: "Cachaças com frutas", tag: "BÁSICO", desc: "Receita passo a passo com medidas exatas." },
+  { id: 2, title: "Cachaça de kiwi", category: "Cachaças com frutas", tag: "BÁSICO", desc: "Receita passo a passo com medidas exatas." },
+  { id: 3, title: "Cachaça de morango", category: "Cachaças com frutas", tag: "BÁSICO", desc: "Receita passo a passo com medidas exatas." },
+  { id: 4, title: "Batida cremosa de coco", category: "Batidas cremosas", tag: "BÁSICO", desc: "A batida mais pedida: cremosa, gelada e fácil." },
+  { id: 5, title: "Batida cremosa de maracujá", category: "Batidas cremosas", tag: "BÁSICO", desc: "Receita passo a passo com medidas exatas." },
+  { id: 6, title: "Batida cremosa de morango", category: "Batidas cremosas", tag: "BÁSICO", desc: "Receita passo a passo com medidas exatas." },
+  { id: 7, title: "Licor de laranja com especiarias", category: "Licores", tag: "BÁSICO", desc: "Licor artesanal para servir e presentear." },
+  { id: 8, title: "Licor cremoso de coco", category: "Licores", tag: "PREMIUM", desc: "Receita + videoaula passo a passo." },
+  { id: 9, title: "Caipirinha tradicional de limão", category: "Caipirinhas", tag: "BÁSICO", desc: "O clássico, com o ponto certo do limão." },
+  { id: 10, title: "Caipirinha tropical com hortelã", category: "Caipirinhas", tag: "BÁSICO", desc: "Receita passo a passo com medidas exatas." },
+  { id: 11, title: "Infusão frutada com especiarias", category: "Infusões", tag: "PREMIUM", desc: "Receita + videoaula passo a passo." },
+  { id: 12, title: "Drink festivo de maracujá", category: "Drinks", tag: "PREMIUM", desc: "Receita + videoaula passo a passo." },
 ];
 
-const categories = ["Todos", "Parrillas", "Carretillas", "Muebles", "Portones", "Taller"];
+const categories = ["Todas", "Cachaças com frutas", "Batidas cremosas", "Licores", "Caipirinhas", "Infusões", "Drinks"];
+
+const bonuses = [
+  "Manual de Higiene e de Conservação",
+  "Guia de Precificação e Apresentação Profissional",
+  "50 Drinks e Coquetéis",
+  "Guia de Madeiras e Sabores",
+  "Guia de Harmonização",
+];
 
 function MembersArea() {
-  const [activeCategory, setActiveCategory] = useState("Todos");
+  const [activeCategory, setActiveCategory] = useState("Todas");
   const [search, setSearch] = useState("");
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const filtered = useMemo(() => {
     const term = search.toLowerCase().trim();
-    return projects.filter((project) => {
-      const matchesCategory = activeCategory === "Todos" || project.category === activeCategory;
-      const matchesSearch = !term || project.title.toLowerCase().includes(term) || project.category.toLowerCase().includes(term);
+    return recipes.filter((recipe) => {
+      const matchesCategory = activeCategory === "Todas" || recipe.category === activeCategory;
+      const matchesSearch = !term || recipe.title.toLowerCase().includes(term) || recipe.category.toLowerCase().includes(term);
       return matchesCategory && matchesSearch;
     });
   }, [activeCategory, search]);
@@ -56,18 +56,18 @@ function MembersArea() {
   return (
     <main className="members-page">
       <header className="members-header">
-        <button className="members-menu" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="Abrir menú">☰</button>
+        <button className="members-menu" onClick={() => setSidebarOpen(!sidebarOpen)} aria-label="Abrir menu">☰</button>
         <a className="members-brand" href="/membros">
-          <span className="members-brand-mark">⚒</span>
-          <span><b>+5.000</b> PROYECTOS</span>
+          <span className="members-brand-mark">🥃</span>
+          <span><b>BATIDAS</b> ARTESANAIS</span>
         </a>
         <div className="members-header-search">
           <span>⌕</span>
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar proyectos..." />
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar receitas..." />
         </div>
         <div className="members-user">
-          <div className="members-avatar">U</div>
-          <div><strong>Mi cuenta</strong><small>Miembro activo</small></div>
+          <div className="members-avatar">🥃</div>
+          <div><strong>Minha conta</strong><small>Membro ativo</small></div>
           <span>⌄</span>
         </div>
       </header>
@@ -75,21 +75,21 @@ function MembersArea() {
       <div className={`members-shell ${sidebarOpen ? "sidebar-open" : ""}`}>
         <aside className="members-sidebar">
           <nav>
-            <a className="active" href="#inicio">⌂ <span>Inicio</span></a>
-            <a href="#proyectos">▦ <span>Todos los proyectos</span></a>
-            <a href="#favoritos">♡ <span>Mis favoritos</span></a>
-            <a href="#recientes">◷ <span>Vistos recientemente</span></a>
+            <a className="active" href="#inicio">⌂ <span>Início</span></a>
+            <a href="#receitas">▦ <span>Todas as receitas</span></a>
+            <a href="#bonus">🎁 <span>Meus bônus</span></a>
+            <a href="/">🥃 <span>Página de vendas</span></a>
           </nav>
-          <div className="members-sidebar-title">CATEGORÍAS</div>
+          <div className="members-sidebar-title">CATEGORIAS</div>
           {categories.slice(1).map((category) => (
             <button key={category} className={activeCategory === category ? "category-active" : ""} onClick={() => { setActiveCategory(category); setSidebarOpen(false); }}>
               <span>•</span>{category}
             </button>
           ))}
           <div className="members-help">
-            <strong>¿Necesitas ayuda?</strong>
-            <p>Encuentra tu próximo proyecto y empieza a fabricar.</p>
-            <a href="#soporte">Contactar soporte →</a>
+            <strong>Precisa de ajuda?</strong>
+            <p>Seu acesso foi liberado após a confirmação do pagamento. O link de acesso chega no e-mail da compra.</p>
+            <a href="/">Voltar para a página de vendas →</a>
           </div>
         </aside>
 
@@ -97,16 +97,17 @@ function MembersArea() {
           <div className="members-welcome">
             <div>
               <span className="members-kicker">BIBLIOTECA DIGITAL</span>
-              <h1>Hola, ¡bienvenido a tu área de miembros! 👋</h1>
-              <p>Explora miles de proyectos organizados para ayudarte a encontrar ideas, fabricar y ampliar el catálogo de tu taller.</p>
+              <h1>Olá, bem-vindo à sua área de membros! 🥃</h1>
+              <p>Explore as +300 receitas de cachaças artesanais, batidas cremosas e licores, com videoaulas passo a passo. Consulte no celular ou imprima suas favoritas.</p>
+              <p><strong>Acesso liberado após a confirmação do pagamento — o link chega no e-mail da compra.</strong></p>
             </div>
-            <div className="members-counter"><strong>+5.000</strong><span>proyectos disponibles</span></div>
+            <div className="members-counter"><strong>+300</strong><span>receitas disponíveis</span></div>
           </div>
 
-          <div className="members-toolbar" id="proyectos">
+          <div className="members-toolbar" id="receitas">
             <div>
-              <h2>Explora los proyectos</h2>
-              <p>{filtered.length} proyectos encontrados</p>
+              <h2>Explore as receitas</h2>
+              <p>{filtered.length} receitas encontradas · 80 videoaulas no Básico · 200 videoaulas no Premium</p>
             </div>
             <div className="members-categories">
               {categories.map((category) => (
@@ -116,18 +117,13 @@ function MembersArea() {
           </div>
 
           <div className="members-grid">
-            {filtered.map((project) => (
-              <article className="member-project-card" key={project.id}>
-                <div className="member-project-image">
-                  <img src={project.image} alt={project.title} loading="lazy" />
-                  <span>{project.tag}</span>
-                  <button aria-label="Agregar a favoritos">♡</button>
-                </div>
+            {filtered.map((recipe) => (
+              <article className="member-project-card" key={recipe.id}>
                 <div className="member-project-info">
-                  <small>{project.category}</small>
-                  <h3>{project.title}</h3>
-                  <p>Planos, medidas y referencias para fabricar.</p>
-                  <button className="member-open-project">VER PROYECTO →</button>
+                  <small>{recipe.category}</small>
+                  <h3>{recipe.title}</h3>
+                  <p>{recipe.desc}</p>
+                  <span>{recipe.tag}</span>
                 </div>
               </article>
             ))}
@@ -135,14 +131,32 @@ function MembersArea() {
 
           {filtered.length === 0 && (
             <div className="members-empty">
-              <strong>No encontramos proyectos</strong>
-              <p>Prueba otra búsqueda o selecciona una categoría diferente.</p>
+              <strong>Não encontramos receitas</strong>
+              <p>Tente outra busca ou selecione uma categoria diferente.</p>
             </div>
           )}
 
+          <div className="members-toolbar" id="bonus">
+            <div>
+              <h2>Meus bônus — exclusivos do Premium</h2>
+              <p>Os 5 bônus acompanham o Plano Premium.</p>
+            </div>
+          </div>
+          <div className="members-grid">
+            {bonuses.map((bonus) => (
+              <article className="member-project-card" key={bonus}>
+                <div className="member-project-info">
+                  <small>BÔNUS PREMIUM</small>
+                  <h3>{bonus}</h3>
+                  <p>Material digital incluído no Plano Premium.</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
           <footer className="members-footer">
-            <span>© 2026 +5.000 Proyectos para Fabricar y Vender</span>
-            <div><a href="#soporte">Soporte</a><a href="#terminos">Términos</a><a href="#privacidad">Privacidad</a></div>
+            <span>© 2026 Batidas Artesanais — Receitas de Cachaças Artesanais, Batidas Cremosas e Licores</span>
+            <div><a href="/">Voltar para a página de vendas</a><a href="/#termos">Termos</a><a href="/#privacidade">Privacidade</a></div>
           </footer>
         </section>
       </div>
