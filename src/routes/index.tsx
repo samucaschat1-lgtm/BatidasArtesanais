@@ -346,21 +346,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
       <FAQ />
       <section className="final-cta" style={{ background: "linear-gradient(180deg,#14301f,#0f2417)", borderTop: "3px solid #c9a227" }}><XmasGarland /><h2>🎄 Qual vai ser a primeira receita na sua casa?</h2><p style={{ color: "#ffd76a", fontWeight: 700, margin: "0 auto 22px", maxWidth: 640 }}>✨ Natal • Réveillon • Churrasco — garanta o Kit Festas antes de 31/12 ✨</p><a className="cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a><small className="cta-note">Compra segura • Pagamento único • Pix ou cartão</small></section>
       <div aria-hidden="true" style={{ textAlign: "center", color: "#c9a227", fontSize: 16, letterSpacing: ".4em", padding: "10px 20px 0" }}>🎄 ✨ ⭐ 🎄 ✨ ⭐</div>
-      <section className="legal section" id="termos" style={{ paddingTop: 26, paddingBottom: 26 }}>
-        <h2>Termos de uso</h2>
-        <p>Material digital para uso pessoal. O acesso é liberado após a confirmação do pagamento e a garantia é de 7 dias, conforme as condições da plataforma de pagamento.</p>
-      </section>
-      <section className="legal section" id="privacidade" style={{ paddingTop: 26, paddingBottom: 26 }}>
-        <h2>Política de privacidade</h2>
-        <p>Seus dados são usados apenas para processar a compra e liberar o acesso ao material.</p>
-      </section>
       <footer style={{ borderTop: "3px solid #c9a227" }}>
-        <div className="footer-support">
-          <strong>Suporte</strong>
-          <p>E-mail de suporte: [a preencher pelo dono]</p>
-          <p>CNPJ: [a preencher]</p>
-          <p><a href="#termos">Termos de uso</a> · <a href="#privacidade">Política de privacidade</a></p>
-        </div>
         <p style={{ color: "#ffd76a", fontWeight: 700 }}>🎄 ✨ Boas festas! ✨ 🎄</p>
         © 2026 — Receitas de Cachaças Artesanais, Batidas Cremosas e Licores<br/><small>Material digital educacional destinado a maiores de 18 anos. Aprecie com moderação.</small>
       </footer>

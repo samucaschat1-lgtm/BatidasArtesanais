@@ -159,7 +159,7 @@ function MembersArea() {
 
           <footer className="members-footer">
             <span>© 2026 Batidas Artesanais — Receitas de Cachaças Artesanais, Batidas Cremosas e Licores</span>
-            <div><a href="/">Voltar para a página de vendas</a><a href="/#termos">Termos</a><a href="/#privacidade">Privacidade</a></div>
+            <div><a href="/">Voltar para a página de vendas</a></div>
           </footer>
         </section>
       </div>
