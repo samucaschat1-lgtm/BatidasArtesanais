@@ -16,7 +16,6 @@ export const Route = createFileRoute("/")({
   head: () => ({
     links: [
       { rel: "preconnect", href: "https://ggcheckout.app" },
-      { rel: "dns-prefetch", href: "https://ggcheckout.app" },
       { rel: "preload", as: "image", media: MOBILE_HERO_MEDIA, type: "image/avif", imageSrcSet: MOBILE_HERO_SOURCES, imageSizes: "90vw", fetchPriority: "high" },
       { rel: "preload", as: "image", media: "(width > 520px)", type: "image/webp", imageSrcSet: responsiveSource("/Mockup Rústico da Biblioteca de Cachaças.webp"), imageSizes: "(max-width: 520px) 90vw, 560px", href: "/Mockup Rústico da Biblioteca de Cachaças.webp", fetchPriority: "high" },
     ],
