@@ -41,23 +41,32 @@ const bonuses = [
 
 
 function TodayOffer() {
-  const [date, setDate] = useState("");
-  useEffect(() => {
-    const formatter = new Intl.DateTimeFormat("pt-BR", {
-      timeZone: "America/Sao_Paulo",
-      day: "2-digit",
-      month: "2-digit",
-    });
-    const updateDate = () => setDate(formatter.format(new Date()));
-    updateDate();
-    const timer = window.setInterval(updateDate, 60_000);
-    document.addEventListener("visibilitychange", updateDate);
-    return () => {
-      window.clearInterval(timer);
-      document.removeEventListener("visibilitychange", updateDate);
-    };
-  }, []);
-  return <div className="topbar">🥃 OFERTA ESPECIAL APENAS PARA HOJE{date ? `, ${date}` : ""}</div>;
+  return <div className="topbar" style={{ background: "linear-gradient(90deg,#6d0f0f,#a4161a 50%,#6d0f0f)", borderBottom: "3px solid #c9a227", color: "#fff8e1" }}>🎄 OFERTA DE FIM DE ANO — VÁLIDA ATÉ 31/12/2026 ✨</div>;
+}
+
+function XmasLights() {
+  return (
+    <div
+      className="xmas-lights"
+      aria-hidden="true"
+      style={{
+        height: 10,
+        backgroundColor: "#14301f",
+        backgroundImage:
+          "radial-gradient(circle at 10px 5px, #ff5a5a 4px, transparent 5px), radial-gradient(circle at 30px 5px, #2fbf4a 4px, transparent 5px), radial-gradient(circle at 50px 5px, #ffd23f 4px, transparent 5px), radial-gradient(circle at 70px 5px, #ff5a5a 4px, transparent 5px)",
+        backgroundSize: "80px 10px",
+        backgroundRepeat: "repeat-x",
+      }}
+    />
+  );
+}
+
+function XmasGarland() {
+  return (
+    <div className="xmas-garland" aria-hidden="true" style={{ textAlign: "center", fontSize: 18, letterSpacing: ".3em", lineHeight: 1.4, margin: "0 auto 14px" }}>
+      🎄 ✨ ⭐ 🎄 ✨ ⭐ 🎄 ✨ ⭐
+    </div>
+  );
 }
 
 function Index() {
@@ -133,20 +142,23 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
   return (
     <>
       <TodayOffer />
+      <XmasLights />
 
-      <section className="hero">
+      <section className="hero" style={{ background: "radial-gradient(ellipse at 50% 0%, #fff3c4 0%, transparent 55%)" }}>
+        <XmasGarland />
         <div className="eyebrow">BIBLIOTECA DE CACHAÇAS ARTESANAIS</div>
         <h1><em>+300 Receitas de Cachaças Artesanais, Batidas Cremosas e Licores</em> <span>para o churrasco, a ceia e o Réveillon</span></h1>
         <picture style={{ display: "contents" }}>
           <source media={MOBILE_HERO_MEDIA} type="image/avif" srcSet={MOBILE_HERO_SOURCES} sizes="90vw" />
           <OptimizedImage sizes="(max-width: 520px) 90vw, 560px" className="hero-mockup" src="/Mockup Rústico da Biblioteca de Cachaças.webp" width="1254" height="1254" fetchPriority="high" decoding="async" alt="Capa da biblioteca digital de receitas artesanais" />
         </picture>
-        <p className="lead"><strong>+300 receitas prontas para imprimir ou consultar no celular — para o churrasco, a ceia de Natal e o Réveillon.</strong> No Premium, você ainda recebe <strong>200 videoaulas para acompanhar cada passo do preparo</strong> e <strong>5 bônus exclusivos</strong>.</p>
+        <p className="lead"><strong>+300 receitas prontas para imprimir ou consultar no celular — para o churrasco, a ceia de Natal e o Réveillon.</strong> No Kit Festas (Premium), você ainda recebe <strong>200 videoaulas para acompanhar cada passo do preparo</strong> e <strong>5 bônus exclusivos</strong>.</p>
         <ul className="checks">
           <li>Cachaças artesanais com frutas e especiarias</li><li>Batidas cremosas de coco, morango e maracujá</li><li>Licores artesanais, como o de laranja com especiarias</li><li>Material digital para consultar no celular ou imprimir</li>
         </ul>
         
           <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO ACESSAR AGORA</a>
+          <a className="cta cta-premium" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a>
           <p className="social-proof">Sirva uma cachaça de frutas no churrasco, prepare uma batida cremosa para a ceia de Natal ou um licor para brindar no Réveillon.</p>
           <p className="purchase-assurance">🔒 Pagamento seguro pelo GGCheckout · 📱 Material 100% digital · ✓ Garantia de 7 dias</p>
           <div className="micro trust-micro">
@@ -161,9 +173,9 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <h2>Comece pelas cachaças artesanais com frutas</h2>
         <a className="text-link" href="#oferta">Ver os planos</a>
         <div className="marquee carousel-cachacas"><div className="marquee-track">{[...Array(2)].flatMap((_,set)=>["carrossel-novo-1.webp","carrossel-novo-2.webp","carrossel-novo-3.webp","carrossel-novo-4.webp","carrossel-novo-5.webp","carrossel-novo-6.webp","carrossel-novo-7.webp"].map((photo,i)=><OptimizedImage key={"r"+set+i} sizes="(max-width: 520px) 190px, 260px" src={IMG+photo} alt={"Cachaça artesanal — foto "+(i+1)} loading="lazy" decoding="async" />))}</div></div>
-        <h2>Uma prévia do que você vai receber</h2>
+        <h2>Uma prévia do material</h2>
         <div className="marquee marquee-reverse preview-large"><div className="marquee-track">{[...Array(2)].flatMap((_,set)=>["previa-set23-6-800.webp","previa-set23-8-800.webp","previa-set23-10-800.webp","previa-set23-3-800.webp","previa-set23-5-800.webp","previa-set23-7-800.webp"].map((x,i)=><OptimizedImage key={"p"+set+i} sizes="(max-width: 520px) 210px, 280px" src={IMG+x} alt={"Prévia "+(i+1)} loading="lazy" decoding="async" />))}</div></div>
-        <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>QUERO AS +300 RECEITAS POR R$10,00</a>
+        <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>QUERO AS +300 RECEITAS POR R$14,90</a>
       </section>
 
       <section className="how section">
@@ -180,7 +192,8 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         </div>
       </section>
 
-      <section className="festas section">
+      <section className="festas section" style={{ background: "linear-gradient(180deg,#fdf6e3,#f3ead2 55%,#eef3e4)", borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
+        <XmasGarland />
         <div className="section-kicker">PARA AS FESTAS DE FIM DE ANO</div>
         <h2>Um drink certo para cada momento das festas</h2>
         <p>As mesmas +300 receitas, organizadas para você não perder tempo na hora de servir.</p>
@@ -194,9 +207,9 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
           <h3>Batida cremosa de coco</h3>
           <p><strong>Ingredientes:</strong> 1 lata de leite condensado, 1 medida da lata de cachaça, 1 vidro de leite de coco (200 ml) e gelo a gosto.</p>
           <p><strong>Modo de preparo:</strong> bata tudo no liquidificador por 1 minuto, até ficar cremoso. Sirva gelado, em copos pequenos.</p>
-          <p>Essa é uma das +300 receitas da biblioteca — no material completo você encontra as medidas exatas e as variações com morango, maracujá e outros sabores.</p>
+          <p>As medidas desta receita são exatas: 1 lata de leite condensado, 1 medida da lata de cachaça, 1 vidro de leite de coco (200 ml) e gelo a gosto. No material completo você encontra as variações com morango, maracujá e as outras 299 receitas.</p>
         </article>
-        <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO AS +300 RECEITAS POR R$10,00</a>
+        <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO AS +300 RECEITAS POR R$14,90</a>
       </section>
 
       <section className="preview section" aria-label="Receitas com frutas variadas">
@@ -226,17 +239,18 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <div className="testimonial-carousel">
           <div className="testimonial-track">
             {[3,5,2,4,1,3,5,2,4,1].map((n,i)=><article className="quote testimonial-image" key={i}>
-              <OptimizedImage src={IMG + "depoimento-atual-" + n + "-600.webp"} alt={"Depoimento " + n + " sobre as batidas de cachaças artesanais"} loading="lazy" decoding="async" />
+              <OptimizedImage src={IMG + "depoimento-atual-" + n + "-600.webp"} alt={"Print de relato de cliente sobre as batidas de cachaças artesanais — depoimento " + n} loading="lazy" decoding="async" />
             </article>)}
           </div>
         </div>
+        <p className="testimonial-note">Os prints acima são relatos de clientes que já receberam o material. Em breve, publicaremos aqui depoimentos com nome e cidade.</p>
         <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>👉 QUERO RECEBER MEU ACESSO AGORA</a>
       </section>
 
-      <section className="bonus dark-section bonus-luxe" id="bonus-premium" aria-labelledby="bonus-luxe-title">
+      <section className="bonus dark-section bonus-luxe" id="bonus-premium" aria-labelledby="bonus-luxe-title" style={{ borderTop: "3px solid #c9a227" }}>
         <div className="bonus-luxe__wrap">
           <header className="bonus-luxe__header">
-            <div className="bonus-luxe__eyebrow"><span aria-hidden="true">✦</span> EXCLUSIVO DO PLANO PREMIUM <span aria-hidden="true">✦</span></div>
+            <div className="bonus-luxe__eyebrow"><span aria-hidden="true">✦</span> EXCLUSIVO DO KIT FESTAS — PLANO PREMIUM <span aria-hidden="true">✦</span></div>
             <h2 id="bonus-luxe-title">5 bônus para preparar, conservar e servir suas bebidas</h2>
             <p>Mais ideias, cuidados e técnicas para preparar tudo em casa.</p>
           </header>
@@ -257,38 +271,40 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
           <div className="bonus-luxe__footer">
             <div className="bonus-luxe__footer-copy">
               <span className="bonus-luxe__gift" aria-hidden="true">🎁</span>
-              <div><strong>Os 5 bônus já estão no Premium</strong><span>Conteúdo extra para deixar seu kit mais completo.</span></div>
+              <div><strong>Os 5 bônus já estão no Kit Festas</strong><span>Conteúdo extra para deixar seu kit mais completo.</span></div>
             </div>
-            <a className="cta bonus-luxe__cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO ACESSAR AGORA</a>
+            <a className="cta bonus-luxe__cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a>
           </div>
         </div>
       </section>
 
       <section className="offer section offer-plans-refresh" id="oferta">
+        <XmasGarland />
         <div className="section-kicker">ESCOLHA SUA VERSÃO</div>
         <h2>Escolha o plano que combina com você</h2>
-        <p className="offer-intro">Os dois planos incluem a mesma coleção de cachaças artesanais, batidas cremosas e licores. Escolha quantas videoaulas quer acompanhar.</p>
+        <p className="offer-intro">Os dois planos incluem a mesma coleção de cachaças artesanais, batidas cremosas e licores. O Premium é o Kit Festas de Natal/Réveillon: a seleção para o churrasco, a ceia de Natal e o Réveillon, com 200 videoaulas e 5 bônus exclusivos.</p>
         <div className="plans">
-          <article className="plan featured" id="premium" aria-label="Plano Premium por R$24,90">
-            <div className="badge">⭐ MAIS VANTAJOSO • PREMIUM COMPLETO</div>
+          <article className="plan featured" id="premium" aria-label="Plano Premium por R$29,90" style={{ border: "3px solid #c9a227", boxShadow: "0 18px 40px rgba(122,16,16,.15), 0 0 0 4px #fff8e1" }}>
+            <div className="badge">⭐ MAIS VANTAJOSO • KIT FESTAS DE NATAL/RÉVEILLON</div>
             <div className="hero-visual premium-plan-art">
               <OptimizedImage className="premium-plan-art__image" sizes="(max-width: 520px) calc(100vw - 72px), 500px" src={PREMIUM_ART} alt="Kit Premium de receitas artesanais com cinco bônus" loading="lazy" decoding="async"/>
             </div>
-            <h3>PLANO PREMIUM</h3>
-            <p className="plan-subtitle">+300 receitas, 200 videoaulas e 5 bônus exclusivos</p>
+            <h3>PLANO PREMIUM — KIT FESTAS</h3>
+            <p className="plan-subtitle">Kit Festas de Natal/Réveillon: +300 receitas, 200 videoaulas e 5 bônus exclusivos</p>
             <div className="plan-premium-benefit">🎁 5 BÔNUS EXCLUSIVOS INCLUSOS</div>
             <ul className="checks">
+              <li><strong>Seleção para o churrasco, a ceia de Natal e o Réveillon</strong></li>
               <li><strong>Mais de 300 receitas</strong> de cachaças artesanais, batidas cremosas e licores</li>
               <li><strong>200 videoaulas</strong> passo a passo — 120 aulas a mais que o Básico</li>
               <li><strong>5 bônus exclusivos:</strong> higiene e conservação, precificação, drinks, madeiras e harmonização. <a className="plan-bonus-link" href="#bonus-premium">Ver todos os bônus</a></li>
               <li>Todo o conteúdo do Plano Básico</li>
               <li>Material 100% digital e garantia de 7 dias</li>
             </ul>
-            <div className="price">R$24,90</div>
+            <div className="price">R$29,90</div>
             <p className="purchase-assurance">Pagamento único · Acesso digital após confirmação · Garantia de 7 dias</p>
-            <a className="cta plan-choice-cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O PREMIUM POR R$24,90</a>
+            <a className="cta plan-choice-cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a>
           </article>
-          <article className="plan simple" id="basico" aria-label="Plano Básico por R$10,00">
+          <article className="plan simple" id="basico" aria-label="Plano Básico por R$14,90">
             <h3>PLANO BÁSICO</h3>
             <p className="plan-subtitle">+300 receitas e 80 videoaulas passo a passo</p>
             <ul className="checks">
@@ -298,9 +314,9 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
               <li>Receitas para acessar no celular ou imprimir</li>
               <li>Material 100% digital</li>
             </ul>
-            <div className="price">R$10,00</div>
+            <div className="price">R$14,90</div>
             <p className="purchase-assurance">Pagamento único · Acesso digital após confirmação · Garantia de 7 dias</p>
-            <a className="cta plan-choice-cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO O BÁSICO POR R$10</a>
+            <a className="cta plan-choice-cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO O BÁSICO POR R$14,90</a>
           </article>
         </div>
       </section>
@@ -309,11 +325,28 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
 
 
       <FAQ />
-      <section className="final-cta"><h2>Qual vai ser a primeira receita na sua casa?</h2><a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO ACESSO ÀS +300 RECEITAS</a><small className="cta-note">Compra segura • Pix ou cartão em até 5x</small></section>
-      <footer>© 2026 — Receitas de Cachaças Artesanais, Batidas Cremosas e Licores<br/><small>Material digital educacional destinado a maiores de 18 anos. Aprecie com moderação.</small></footer>
+      <section className="final-cta" style={{ background: "linear-gradient(180deg,#14301f,#0f2417)", borderTop: "3px solid #c9a227" }}><XmasGarland /><h2>🎄 Qual vai ser a primeira receita na sua casa?</h2><p style={{ color: "#ffd76a", fontWeight: 700, margin: "0 auto 22px", maxWidth: 640 }}>✨ Natal • Réveillon • Churrasco — garanta o Kit Festas antes de 31/12 ✨</p><a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO ACESSO ÀS +300 RECEITAS</a><small className="cta-note">Compra segura • Pagamento único • Pix ou cartão</small></section>
+      <section className="legal section" id="termos">
+        <h2>Termos de uso</h2>
+        <p>Material digital para uso pessoal. O acesso é liberado após a confirmação do pagamento e a garantia é de 7 dias, conforme as condições da plataforma de pagamento.</p>
+      </section>
+      <section className="legal section" id="privacidade">
+        <h2>Política de privacidade</h2>
+        <p>Seus dados são usados apenas para processar a compra e liberar o acesso ao material.</p>
+      </section>
+      <footer>
+        <div className="footer-support">
+          <strong>Suporte</strong>
+          <p>E-mail de suporte: [a preencher pelo dono]</p>
+          <p>CNPJ: [a preencher]</p>
+          <p><a href="#termos">Termos de uso</a> · <a href="#privacidade">Política de privacidade</a></p>
+        </div>
+        <p style={{ color: "#ffd76a", fontWeight: 700 }}>🎄 ✨ Boas festas! ✨ 🎄</p>
+        © 2026 — Receitas de Cachaças Artesanais, Batidas Cremosas e Licores<br/><small>Material digital educacional destinado a maiores de 18 anos. Aprecie com moderação.</small>
+      </footer>
 
-      <a className="fixed-buy-bar" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout} aria-label="Comprar o kit com +300 receitas por R$10,00">
-        <span className="fixed-buy-label">🥃 QUERO O BÁSICO — R$10</span>
+      <a className="fixed-buy-bar" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout} aria-label="Comprar o kit com +300 receitas por R$14,90">
+        <span className="fixed-buy-label">🥃 QUERO O BÁSICO — R$14,90</span>
         <small>Pagamento único • Pix ou cartão</small>
       </a>
     </>
@@ -324,11 +357,12 @@ function FAQ() {
   const items = [
     ["Preciso ter experiência para acompanhar?","Não. As receitas e as videoaulas passo a passo ajudam você a acompanhar o preparo, mesmo começando do zero."],
     ["Quais sabores vou encontrar?","Nos dois planos você encontra cachaças artesanais com frutas, batidas cremosas como as de coco e maracujá e licores como o de laranja com especiarias."],
-    ["Qual a diferença entre Básico e Premium?","O Básico de R$10 inclui mais de 300 receitas e 80 videoaulas passo a passo. O Premium de R$24,90 inclui as mesmas receitas, 200 videoaulas no total e cinco bônus exclusivos. Ambos são digitais e têm pagamento único."],
+    ["Qual a diferença entre Básico e Premium?","O Básico de R$14,90 inclui mais de 300 receitas e 80 videoaulas passo a passo. O Premium — Kit Festas de Natal/Réveillon — de R$29,90 inclui as mesmas receitas, 200 videoaulas no total e cinco bônus exclusivos. Ambos são digitais e têm pagamento único."],
     ["Vou receber garrafas ou um livro físico?","Não. O produto é 100% digital."],
-    ["Como recebo o material?","Após a confirmação da compra, o acesso ao material é disponibilizado digitalmente."],
+    ["Como recebo o material?","Após a confirmação do pagamento, o GGCheckout envia o link de acesso para o e-mail usado na compra. Com esse link você entra na área de membros (/membros) e consulta as receitas e videoaulas no celular ou no computador."],
+    ["Não recebi o acesso. O que faço?","Confira a caixa de spam do e-mail usado na compra. Se não encontrar o e-mail com o link de acesso, fale com o suporte — os dados de contato estão no rodapé desta página — informando o e-mail usado na compra."],
     ["Funciona no celular?","Sim. Você pode consultar as receitas e assistir às videoaulas pelo celular. As receitas também podem ser impressas."],
-    ["Tem garantia?","Sim. Você tem 7 dias para conhecer o material e solicitar o reembolso conforme as condições da plataforma."]
+    ["Tem garantia?","Sim. Você tem 7 dias para conhecer o material. Para solicitar o reembolso dentro do prazo, faça a solicitação pela plataforma GGCheckout, onde a compra foi feita, usando o e-mail da compra."]
   ];
   return (
     <section className="faq section">
