@@ -8,7 +8,7 @@ const IMG = "/assets/optimized-v1/";
 const MOBILE_HERO_SOURCES = [400, 720, 960]
   .map(width => `/assets/fast/hero-cachacas-${width}.avif ${width}w`).join(", ");
 const MOBILE_HERO_MEDIA = "(max-width: 520px)";
-const PREMIUM_ART = "/Biblioteca de Cachaças Artesanais.webp";
+const PREMIUM_ART = "/Biblioteca de Cachaças Artesanais.webp";
 const CHECKOUT_BASIC = "https://ggcheckout.app/checkout/v5/5SfdPOXyzhseBblYFSS4";
 const CHECKOUT_PREMIUM = "https://ggcheckout.app/checkout/v5/EPvjTIozIE5MwFJWpL85";
 
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
       { rel: "preconnect", href: "https://ggcheckout.app" },
       { rel: "dns-prefetch", href: "https://ggcheckout.app" },
       { rel: "preload", as: "image", media: MOBILE_HERO_MEDIA, type: "image/avif", imageSrcSet: MOBILE_HERO_SOURCES, imageSizes: "90vw", fetchPriority: "high" },
-      { rel: "preload", as: "image", media: "(width > 520px)", type: "image/webp", imageSrcSet: responsiveSource("/Mockup Rústico da Biblioteca de Cachaças.webp"), imageSizes: "(max-width: 520px) 90vw, 560px", href: "/Mockup Rústico da Biblioteca de Cachaças.webp", fetchPriority: "high" },
+      { rel: "preload", as: "image", media: "(width > 520px)", type: "image/webp", imageSrcSet: responsiveSource("/Mockup Rústico da Biblioteca de Cachaças.webp"), imageSizes: "(max-width: 520px) 90vw, 560px", href: "/Mockup Rústico da Biblioteca de Cachaças.webp", fetchPriority: "high" },
     ],
     meta: [
       { title: "+300 Receitas de Cachaças Artesanais, Batidas Cremosas e Licores para o churrasco, a ceia e o Réveillon" },
@@ -123,7 +123,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <h1><em>+300 Receitas de Cachaças Artesanais, Batidas Cremosas e Licores</em> <span>para o churrasco, a ceia e o Réveillon</span></h1>
         <picture style={{ display: "contents" }}>
           <source media={MOBILE_HERO_MEDIA} type="image/avif" srcSet={MOBILE_HERO_SOURCES} sizes="90vw" />
-          <OptimizedImage sizes="(max-width: 520px) 90vw, 560px" className="hero-mockup" src="/Mockup Rústico da Biblioteca de Cachaças.webp" width="1254" height="1254" fetchPriority="high" decoding="async" alt="Capa da biblioteca digital de receitas artesanais" />
+          <OptimizedImage sizes="(max-width: 520px) 90vw, 560px" className="hero-mockup" src="/Mockup Rústico da Biblioteca de Cachaças.webp" width="1254" height="1254" fetchPriority="high" decoding="async" alt="Capa da biblioteca digital de receitas artesanais" />
         </picture>
         <p className="lead"><strong>+300 receitas prontas para imprimir ou consultar no celular — para o churrasco, a ceia de Natal e o Réveillon.</strong> No Premium, você ainda recebe <strong>200 videoaulas para acompanhar cada passo do preparo</strong> e <strong>5 bônus exclusivos</strong>.</p>
         <ul className="checks">
@@ -155,12 +155,12 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <div className="section-kicker">O QUE VOCÊ VAI PREPARAR</div><h2>Cachaças artesanais, batidas cremosas e licores</h2>
         <div className="steps">
           {[
-            ["Poção Tropical de Maracujá Artesanal-1.webp","Cachaças com frutas","Combinações com kiwi, morango, maracujá e outras frutas."],
-            ["Bebida Rústica de Kiwi Fresco-2.webp","Batidas cremosas","Cachaça com coco, frutas e combinações cheias de cremosidade."],
-            ["Licor de laranja com especiarias rústicas-4.webp","Licores com cachaça","Sabores doces e artesanais para servir em diferentes ocasiões."],
-            ["Caipirinha Tropical com Limão e Hortelã-3.webp","Caipirinhas de cachaça","Do limão tradicional às versões com frutas variadas."],
-            ["Garrafa de Infusão Frutada com Especiarias-5.webp","Infusões artesanais","Frutas e especiarias para explorar novos aromas e sabores."],
-            ["Refresco Tropical Festivo com Maracujá-6.webp","Drinks diferentes","Receitas criativas com cachaça para surpreender em cada ocasião."]
+            ["Poção Tropical de Maracujá Artesanal-1.webp","Cachaças com frutas","Combinações com kiwi, morango, maracujá e outras frutas."],
+            ["Bebida Rústica de Kiwi Fresco-2.webp","Batidas cremosas","Cachaça com coco, frutas e combinações cheias de cremosidade."],
+            ["Licor de laranja com especiarias rústicas-4.webp","Licores com cachaça","Sabores doces e artesanais para servir em diferentes ocasiões."],
+            ["Caipirinha Tropical com Limão e Hortelã-3.webp","Caipirinhas de cachaça","Do limão tradicional às versões com frutas variadas."],
+            ["Garrafa de Infusão Frutada com Especiarias-5.webp","Infusões artesanais","Frutas e especiarias para explorar novos aromas e sabores."],
+            ["Refresco Tropical Festivo com Maracujá-6.webp","Drinks diferentes","Receitas criativas com cachaça para surpreender em cada ocasião."]
           ].map(([photo,title,text])=><article key={title}><OptimizedImage sizes="150px" className="step-photo" src={"/"+encodeURIComponent(photo)} alt={title} width="320" height="320" loading="lazy" decoding="async" /><h3>{title}</h3><p>{text}</p></article>)}
         </div>
       </section>
