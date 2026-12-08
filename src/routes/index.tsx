@@ -103,7 +103,7 @@ function Index() {
   }, [basicCheckout, prepareUrl]);
 
   useEffect(() => {
-    const carousels = Array.from(document.querySelectorAll<HTMLElement>(".marquee, .testimonial-carousel"));
+    const carousels = Array.from(document.querySelectorAll<HTMLElement>(".marquee"));
     const visible = new Set<HTMLElement>();
     const update = () => carousels.forEach(element => {
       const active = String(visible.has(element) && !document.hidden);
@@ -162,7 +162,6 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
           <li>Cachaças artesanais com frutas e especiarias</li><li>Batidas cremosas de coco, morango e maracujá</li><li>Licores artesanais, como o de laranja com especiarias</li><li>Material digital para consultar no celular ou imprimir</li>
         </ul>
         
-          <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO ACESSAR AGORA</a>
           <a className="cta cta-premium" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a>
           <p className="social-proof">Sirva uma cachaça de frutas no churrasco, prepare uma batida cremosa para a ceia de Natal ou um licor para brindar no Réveillon.</p>
           <p className="purchase-assurance">🔒 Pagamento seguro pelo GGCheckout · 📱 Material 100% digital · ✓ Garantia de 7 dias</p>
@@ -179,6 +178,21 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <h2>Comece pelas cachaças artesanais com frutas</h2>
         <a className="text-link" href="#oferta">Ver os planos</a>
         <div className="marquee carousel-cachacas"><div className="marquee-track">{[...Array(2)].flatMap((_,set)=>["carrossel-novo-1.webp","carrossel-novo-2.webp","carrossel-novo-3.webp","carrossel-novo-4.webp","carrossel-novo-5.webp","carrossel-novo-6.webp","carrossel-novo-7.webp"].map((photo,i)=><OptimizedImage key={"r"+set+i} sizes="(max-width: 520px) 190px, 260px" src={IMG+photo} alt={"Cachaça artesanal — foto "+(i+1)} loading="lazy" decoding="async" />))}</div></div>
+        <div className="section-kicker" style={{ textAlign: "center", marginTop: 28 }}>UMA PRÉVIA DO MATERIAL</div>
+        <div className="marquee marquee-reverse preview-large" aria-label="Prévia das receitas de cachaça">
+          <div className="marquee-track">
+            {[0, 1].flatMap(set => ([
+              ["banana-canela", "Banana com Canela"],
+              ["cambuci", "Cambuci"],
+              ["uvaia", "Uvaia"],
+              ["grumixama", "Grumixama"],
+              ["araca-boi", "Araçá-boi"],
+              ["cambuca", "Cambucá"],
+              ["bacuri", "Bacuri"],
+              ["abiu", "Abiu"],
+             ] as const).map(([file, name]) => <OptimizedImage key={set + file} src={IMG + "receita-frutas-" + file + ".webp"} alt={set === 0 ? "Receita de cachaça de " + name : ""} aria-hidden={set === 1 ? true : undefined} sizes="(max-width: 520px) 232px, 329px" loading="lazy" decoding="async" />))}
+          </div>
+        </div>
       </section>
 
       <section className="how section" style={{ background: "linear-gradient(180deg,#fdf6e3,#f3ead2)", borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
@@ -194,7 +208,6 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
             ["Refresco Tropical Festivo com Maracujá-6.webp","Drinks diferentes","Receitas criativas com cachaça para surpreender em cada ocasião."]
           ].map(([photo,title,text])=><article key={title}><OptimizedImage sizes="150px" className="step-photo" src={"/"+encodeURIComponent(photo)} alt={title} width="320" height="320" loading="lazy" decoding="async" /><h3>{title}</h3><p>{text}</p></article>)}
         </div>
-        <a className="cta" style={{ marginTop: 28 }} href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO AS +300 RECEITAS POR R$14,90</a>
       </section>
 
       <section className="festas section" style={{ background: "linear-gradient(180deg,#fdf6e3,#f3ead2 55%,#eef3e4)", borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
@@ -203,59 +216,15 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <h2>Um drink certo para cada momento das festas</h2>
         <p>As mesmas +300 receitas, organizadas para você não perder tempo na hora de servir.</p>
         <div className="steps">
-          <article style={{ background: "linear-gradient(180deg,#fff1d6,#ffe0ae)", border: "2px solid #d97b29", borderTop: "6px solid #d97b29", boxShadow: "0 10px 24px rgba(217,123,41,.18)" }}><h3 style={{ fontSize: 21 }}>🍖 No churrasco</h3><p>Cachaças com frutas e caipirinhas para servir geladas com os amigos.</p></article>
-          <article style={{ background: "linear-gradient(180deg,#ffe9e9,#ffd2d2)", border: "2px solid #a4161a", borderTop: "6px solid #a4161a", boxShadow: "0 10px 24px rgba(164,22,26,.18)" }}><h3 style={{ fontSize: 21 }}>Na ceia de Natal</h3><p>Batidas cremosas de coco, morango e maracujá para a mesa da ceia.</p></article>
-          <article style={{ background: "linear-gradient(180deg,#fffbe6,#ffef9e)", border: "2px solid #c9a227", borderTop: "6px solid #c9a227", boxShadow: "0 10px 24px rgba(201,162,39,.25)" }}><h3 style={{ fontSize: 21 }}>🥂 No Réveillon</h3><p>Licores artesanais e drinks diferentes para o brinde da virada.</p></article>
+          <article style={{ background: "linear-gradient(180deg,#fff1d6,#ffe0ae)", border: "1px solid #d97b29", borderTop: "4px solid #d97b29" }}><h3 style={{ fontSize: 21 }}>🍖 No churrasco</h3><p>Cachaças com frutas e caipirinhas para servir geladas com os amigos.</p></article>
+          <article style={{ background: "linear-gradient(180deg,#ffe9e9,#ffd2d2)", border: "1px solid #a4161a", borderTop: "4px solid #a4161a" }}><h3 style={{ fontSize: 21 }}>Na ceia de Natal</h3><p>Batidas cremosas de coco, morango e maracujá para a mesa da ceia.</p></article>
+          <article style={{ background: "linear-gradient(180deg,#fffbe6,#ffef9e)", border: "1px solid #c9a227", borderTop: "4px solid #c9a227" }}><h3 style={{ fontSize: 21 }}>🥂 No Réveillon</h3><p>Licores artesanais e drinks diferentes para o brinde da virada.</p></article>
         </div>
-        <article className="sample-recipe">
-          <div className="section-kicker">AMOSTRA GRÁTIS — RECEITA DO MATERIAL</div>
-          <h3>Batida cremosa de coco</h3>
-          <p><strong>Ingredientes:</strong> 1 lata de leite condensado, 1 medida da lata de cachaça, 1 vidro de leite de coco (200 ml) e gelo a gosto.</p>
-          <p><strong>Modo de preparo:</strong> bata tudo no liquidificador por 1 minuto, até ficar cremoso. Sirva gelado, em copos pequenos.</p>
-          <p>As medidas são exatas — é só seguir e servir gelado. No material completo você encontra as variações com morango, maracujá e as outras 299 receitas.</p>
-        </article>
-        <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO AS +300 RECEITAS POR R$14,90</a>
       </section>
 
-      <section className="preview section" aria-label="Receitas com frutas variadas">
-        <XmasDivider />
-        <div className="section-kicker" style={{ textAlign: "center" }}>PARA A CEIA E O RÉVEILLON</div>
-        <h2 style={{ textAlign: "center" }}>Frutas da estação para a mesa de festas</h2>
-        <p style={{ textAlign: "center", maxWidth: 640, margin: "0 auto 18px" }}>Banana com canela, cambuci, uvaia, grumixama, araçá-boi, cambucá, bacuri e abiu — cachaças com frutas da estação para servir na ceia e no Réveillon.</p>
-        <div className="marquee marquee-reverse preview-large" aria-label="Demonstração de receitas com frutas variadas">
-          <div className="marquee-track">
-            {[0, 1].flatMap(set => ([
-              ["banana-canela", "Banana com Canela"],
-              ["cambuci", "Cambuci"],
-              ["uvaia", "Uvaia"],
-              ["grumixama", "Grumixama"],
-              ["araca-boi", "Araçá-boi"],
-              ["cambuca", "Cambucá"],
-              ["bacuri", "Bacuri"],
-              ["abiu", "Abiu"],
-             ] as const).map(([file, name]) => <OptimizedImage key={set + file} src={IMG + "receita-frutas-" + file + ".webp"} alt={set === 0 ? "Receita de cachaça de " + name : ""} aria-hidden={set === 1 ? true : undefined} sizes="(max-width: 520px) 232px, 329px" loading="lazy" decoding="async" />))}
-          </div>
-        </div>
-        <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🥃 QUERO COMEÇAR AGORA — ACESSO IMEDIATO</a>
-      </section>
 
-      <section className="risk section"><XmasDivider /><div className="section-kicker">SIMPLES DE ACESSAR E DE PREPARAR</div><h2>Assista, escolha a receita e prepare do seu jeito</h2><p>Use o celular para consultar as receitas e videoaulas ou imprima suas favoritas para acompanhar ingredientes e preparo na cozinha.</p><a className="cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a></section>
+      <section className="risk section"><XmasDivider /><div className="section-kicker">SIMPLES DE ACESSAR E DE PREPARAR</div><h2>Assista, escolha a receita e prepare do seu jeito</h2><p>Use o celular para consultar as receitas e videoaulas ou imprima suas favoritas para acompanhar ingredientes e preparo na cozinha.</p></section>
 
-      <section className="testimonials section" style={{ borderTop: "3px solid #c9a227" }}>
-        <XmasDivider />
-        <div className="section-kicker">RESULTADOS COMPARTILHADOS</div>
-        <h2>Veja o que dizem sobre o material:</h2>
-        <p>Confira os relatos de quem já recebeu a biblioteca de receitas — e já está preparando as festas.</p>
-        <div className="testimonial-carousel">
-          <div className="testimonial-track">
-            {[3,5,2,4,1,3,5,2,4,1].map((n,i)=><article className="quote testimonial-image" key={i}>
-              <OptimizedImage src={IMG + "depoimento-atual-" + n + "-600.webp"} alt={"Print de relato de cliente sobre as batidas de cachaças artesanais — depoimento " + n} loading="lazy" decoding="async" />
-            </article>)}
-          </div>
-        </div>
-        <p className="testimonial-note">Os prints acima são relatos de clientes que já receberam o material. Em breve, publicaremos aqui depoimentos com nome e cidade.</p>
-        <a className="cta" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>👉 QUERO RECEBER MEU ACESSO AGORA</a>
-      </section>
 
       <section className="bonus dark-section bonus-luxe" id="bonus-premium" aria-labelledby="bonus-luxe-title" style={{ borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
         <XmasDivider />
@@ -284,7 +253,6 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
               <span className="bonus-luxe__gift" aria-hidden="true">🎁</span>
               <div><strong>Os 5 bônus já estão no Kit Festas</strong><span>Conteúdo extra para deixar seu kit mais completo.</span></div>
             </div>
-            <a className="cta bonus-luxe__cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a>
           </div>
         </div>
       </section>
@@ -344,8 +312,8 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         © 2026 — Receitas de Cachaças Artesanais, Batidas Cremosas e Licores<br/><small>Material digital educacional destinado a maiores de 18 anos. Aprecie com moderação.</small>
       </footer>
 
-      <a className="fixed-buy-bar" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout} aria-label="Comprar o Kit Festas Premium por R$29,90">
-        <span className="fixed-buy-label">🎁 QUERO O KIT FESTAS — R$29,90</span>
+      <a className="fixed-buy-bar" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout} aria-label="Comprar o Plano Básico por R$14,90">
+        <span className="fixed-buy-label">🥃 QUERO O BÁSICO — R$14,90</span>
         <small>Pagamento único • Pix ou cartão</small>
       </a>
     </>
