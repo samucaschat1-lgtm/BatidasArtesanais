@@ -2637,3 +2637,35 @@ body{background:radial-gradient(circle at 8% 4%,#fff9ef,transparent 28%),radial-
     max-width: 850px !important;
   }
 }
+
+/* Festas: cards menores (pedido do Samuel em 15/12/2026).
+   A regra global ".cacha-page img { height:auto !important }" anulava a
+   altura de 180px/170px da .festa-photo e a foto ocupava quase a tela
+   no celular. Override especifico so desta secao, sem tocar no resto. */
+.cacha-page.cacha-page section.festas .steps > article {
+  padding: 16px 14px !important;
+}
+.cacha-page.cacha-page section.festas .festa-photo {
+  display: block !important;
+  width: 100% !important;
+  height: 150px !important;
+  max-height: 150px !important;
+  aspect-ratio: auto !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  border-radius: 12px !important;
+  margin: 0 auto 12px !important;
+}
+.cacha-page.cacha-page section.festas .steps h3 {
+  margin: 8px 0 6px !important;
+}
+@media (max-width: 850px) {
+  .cacha-page.cacha-page section.festas .steps {
+    max-width: 420px !important;
+    gap: 12px !important;
+  }
+  .cacha-page.cacha-page section.festas .festa-photo {
+    height: 130px !important;
+    max-height: 130px !important;
+  }
+}
