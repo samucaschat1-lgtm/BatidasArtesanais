@@ -158,7 +158,6 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
           <li>Cachaças artesanais com frutas e especiarias</li><li>Batidas cremosas de coco, morango e maracujá</li><li>Licores artesanais, como o de laranja com especiarias</li><li>Material digital para consultar no celular ou imprimir</li>
         </ul>
           <a className="cta cta-premium" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a>
-          <p className="social-proof">Sirva uma cachaça de frutas no churrasco, prepare uma batida cremosa para a ceia de Natal ou um licor para brindar no Réveillon.</p>
           <p className="purchase-assurance">🔒 Pagamento seguro pelo GGCheckout · 📱 Material 100% digital · ✓ Garantia de 7 dias</p>
           <div className="micro trust-micro">
             <span>📱 Digital no celular</span>
@@ -209,7 +208,6 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <XmasGarland />
         <div className="section-kicker">PARA AS FESTAS DE FIM DE ANO</div>
         <h2>Um drink certo para cada momento das festas</h2>
-        <p>As mesmas +300 receitas, organizadas para você não perder tempo na hora de servir.</p>
         <div className="steps">
           <article style={{ background: "linear-gradient(180deg,#fff1d6,#ffe0ae)", border: "1px solid #d97b29", borderTop: "4px solid #d97b29" }}><OptimizedImage className="festa-photo" sizes="(max-width: 850px) 90vw, 320px" src="/Caipirinha Tropical com Limão e Hortelã-3.webp" alt="Caipirinha tropical no churrasco" width="640" height="427" loading="lazy" decoding="async" /><h3 style={{ fontSize: 21 }}>🍖 No churrasco</h3><p>Cachaças com frutas e caipirinhas para servir geladas com os amigos.</p></article>
           <article style={{ background: "linear-gradient(180deg,#ffe9e9,#ffd2d2)", border: "1px solid #a4161a", borderTop: "4px solid #a4161a" }}><OptimizedImage className="festa-photo" sizes="(max-width: 850px) 90vw, 320px" src="/Batida cremosa na ceia de Natal.webp" alt="Batida cremosa na ceia de Natal" width="640" height="427" loading="lazy" decoding="async" /><h3 style={{ fontSize: 21 }}>Na ceia de Natal</h3><p>Batidas cremosas de coco, morango e maracujá para a mesa da ceia.</p></article>
@@ -221,7 +219,6 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <XmasDivider />
         <div className="section-kicker">RESULTADOS COMPARTILHADOS</div>
         <h2>Veja o que dizem sobre o material:</h2>
-        <p>Confira os relatos de quem já recebeu a biblioteca de receitas — e já está preparando as festas.</p>
         <div className="testimonial-carousel">
           <div className="testimonial-track">
             {[3,5,2,4,1,3,5,2,4,1].map((n,i)=><article className="quote testimonial-image" key={i}>
@@ -266,7 +263,6 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <XmasGarland />
         <div className="section-kicker">ESCOLHA SUA VERSÃO</div>
         <h2>Escolha o plano que combina com você</h2>
-        <p className="offer-intro">Os dois planos incluem a mesma coleção de cachaças artesanais, batidas cremosas e licores. O Premium é o Kit Festas de Natal/Réveillon: a seleção para o churrasco, a ceia de Natal e o Réveillon, com 200 videoaulas e 5 bônus exclusivos.</p>
         <div className="plans" style={{ alignItems: "stretch" }}>
           <article className="plan featured" id="premium" aria-label="Plano Premium por R$29,90" style={{ border: "3px solid #c9a227", boxShadow: "0 18px 40px rgba(122,16,16,.15), 0 0 0 4px #fff8e1", display: "flex", flexDirection: "column" }}>
             <div className="badge">MAIS VANTAJOSO • KIT FESTAS DE NATAL/RÉVEILLON</div>
