@@ -38,7 +38,6 @@ const bonuses = [
   ["BÔNUS 05", "bonus-5-600.webp", "Guia de Harmonização", "Conheça combinações de cachaças, pratos e petiscos para diferentes ocasiões."],
 ];
 
-
 function TodayOffer() {
   return <div className="topbar" style={{ background: "linear-gradient(90deg,#6d0f0f,#a4161a 50%,#6d0f0f)", borderBottom: "3px solid #c9a227", color: "#fff8e1" }}>OFERTA DE FIM DE ANO — VÁLIDA ATÉ 31/12/2026</div>;
 }
@@ -75,10 +74,9 @@ function XmasDivider() {
 
 function Index() {
   const [basicCheckout, setBasicCheckout] = useState(CHECKOUT_BASIC);
-
   const [premiumCheckout, setPremiumCheckout] = useState(CHECKOUT_PREMIUM);
-
   const preparedLinks = useRef({ search: "", urls: new Set<string>() });
+
   const prepareUrl = useCallback((url: string, source?: string) => {
     const tracked = getTrackedCheckoutUrl(url, source);
     if (preparedLinks.current.search !== window.location.search) {
@@ -102,7 +100,7 @@ function Index() {
   }, [basicCheckout, prepareUrl]);
 
   useEffect(() => {
-    const carousels = Array.from(document.querySelectorAll<HTMLElement>(".marquee"));
+    const carousels = Array.from(document.querySelectorAll<HTMLElement>(".marquee, .testimonial-carousel"));
     const visible = new Set<HTMLElement>();
     const update = () => carousels.forEach(element => {
       const active = String(visible.has(element) && !document.hidden);
@@ -147,7 +145,6 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
     <>
       <TodayOffer />
       <XmasLights />
-
       <section className="hero" style={{ background: "radial-gradient(ellipse at 50% 0%, #ffe9a8 0%, transparent 55%), radial-gradient(ellipse at 0% 20%, rgba(164,22,26,.10) 0%, transparent 45%), radial-gradient(ellipse at 100% 20%, rgba(20,48,31,.12) 0%, transparent 45%), linear-gradient(180deg,#fdf3d8 0%,#fbeed3 60%,#f7e8c8 100%)", borderBottom: "3px solid #c9a227" }}>
         <XmasGarland />
         <div className="eyebrow">BIBLIOTECA DE CACHAÇAS ARTESANAIS</div>
@@ -160,7 +157,6 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <ul className="checks">
           <li>Cachaças artesanais com frutas e especiarias</li><li>Batidas cremosas de coco, morango e maracujá</li><li>Licores artesanais, como o de laranja com especiarias</li><li>Material digital para consultar no celular ou imprimir</li>
         </ul>
-        
           <a className="cta cta-premium" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a>
           <p className="social-proof">Sirva uma cachaça de frutas no churrasco, prepare uma batida cremosa para a ceia de Natal ou um licor para brindar no Réveillon.</p>
           <p className="purchase-assurance">🔒 Pagamento seguro pelo GGCheckout · 📱 Material 100% digital · ✓ Garantia de 7 dias</p>
@@ -221,9 +217,22 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         </div>
       </section>
 
-
       <section className="risk section"><XmasDivider /><div className="section-kicker">SIMPLES DE ACESSAR E DE PREPARAR</div><h2>Assista, escolha a receita e prepare do seu jeito</h2><p>Use o celular para consultar as receitas e videoaulas ou imprima suas favoritas para acompanhar ingredientes e preparo na cozinha.</p></section>
 
+      <section className="testimonials section" style={{ background: "linear-gradient(180deg,#fdf6e3,#f7e8c8)", borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
+        <XmasDivider />
+        <div className="section-kicker">RESULTADOS COMPARTILHADOS</div>
+        <h2>Veja o que dizem sobre o material:</h2>
+        <p>Confira os relatos de quem já recebeu a biblioteca de receitas — e já está preparando as festas.</p>
+        <div className="testimonial-carousel">
+          <div className="testimonial-track">
+            {[3,5,2,4,1,3,5,2,4,1].map((n,i)=><article className="quote testimonial-image" key={i}>
+              <OptimizedImage src={IMG + "depoimento-atual-" + n + "-600.webp"} alt={"Print de relato de cliente sobre as batidas de cachaças artesanais — depoimento " + n} loading="lazy" decoding="async" />
+            </article>)}
+          </div>
+        </div>
+        <p className="testimonial-note">Os prints acima são relatos de clientes que já receberam o material. Depoimentos da época das +200 receitas — hoje são +300.</p>
+      </section>
 
       <section className="bonus dark-section bonus-luxe" id="bonus-premium" aria-labelledby="bonus-luxe-title" style={{ borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
         <XmasDivider />
@@ -300,9 +309,6 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         </div>
       </section>
 
-
-
-
       <FAQ />
       <section className="final-cta" style={{ background: "linear-gradient(180deg,#14301f,#0f2417)", borderTop: "3px solid #c9a227" }}><XmasGarland /><h2>Qual vai ser a primeira receita na sua casa?</h2><p style={{ color: "#ffd76a", fontWeight: 700, margin: "0 auto 22px", maxWidth: 640 }}>Natal • Réveillon • Churrasco — garanta o Kit Festas antes de 31/12</p><a className="cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a><small className="cta-note">Compra segura • Pagamento único • Pix ou cartão</small></section>
       <div aria-hidden="true" style={{ height: 3, background: "linear-gradient(90deg,transparent,#c9a227,transparent)" }} />
@@ -310,7 +316,6 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <p style={{ color: "#ffd76a", fontWeight: 700 }}>Boas festas!</p>
         © 2026 — Receitas de Cachaças Artesanais, Batidas Cremosas e Licores<br/><small>Material digital educacional destinado a maiores de 18 anos. Aprecie com moderação.</small>
       </footer>
-
       <a className="fixed-buy-bar" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout} aria-label="Comprar o Plano Básico por R$14,90">
         <span className="fixed-buy-label">🥃 QUERO O BÁSICO — R$14,90</span>
         <small>Pagamento único • Pix ou cartão</small>
