@@ -217,8 +217,6 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         </div>
       </section>
 
-      <section className="risk section"><XmasDivider /><div className="section-kicker">SIMPLES DE ACESSAR E DE PREPARAR</div><h2>Assista, escolha a receita e prepare do seu jeito</h2><p>Use o celular para consultar as receitas e videoaulas ou imprima suas favoritas para acompanhar ingredientes e preparo na cozinha.</p></section>
-
       <section className="testimonials section" style={{ background: "linear-gradient(180deg,#fdf6e3,#f7e8c8)", borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
         <XmasDivider />
         <div className="section-kicker">RESULTADOS COMPARTILHADOS</div>
@@ -231,7 +229,6 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
             </article>)}
           </div>
         </div>
-        <p className="testimonial-note">Os prints acima são relatos de clientes que já receberam o material. Depoimentos da época das +200 receitas — hoje são +300.</p>
       </section>
 
       <section className="bonus dark-section bonus-luxe" id="bonus-premium" aria-labelledby="bonus-luxe-title" style={{ borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
