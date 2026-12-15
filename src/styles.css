@@ -2638,34 +2638,40 @@ body{background:radial-gradient(circle at 8% 4%,#fff9ef,transparent 28%),radial-
   }
 }
 
-/* Festas: cards menores (pedido do Samuel em 15/12/2026).
-   A regra global ".cacha-page img { height:auto !important }" anulava a
-   altura de 180px/170px da .festa-photo e a foto ocupava quase a tela
-   no celular. Override especifico so desta secao, sem tocar no resto. */
+/* Festas: cards pequenos, foto na proporcao natural (Samuel, 15/12/2026).
+   Substitui o override em faixa da PR #19 (foto cortada em 150px/130px),
+   que ele nao gostou. Agora o card inteiro fica menor e estreito,
+   centralizado, e a foto acompanha sem corte: width 100%, height auto. */
+.cacha-page.cacha-page section.festas .steps {
+  max-width: 900px !important;
+  gap: 16px !important;
+}
 .cacha-page.cacha-page section.festas .steps > article {
-  padding: 16px 14px !important;
+  padding: 12px 12px 14px !important;
+  text-align: center !important;
 }
 .cacha-page.cacha-page section.festas .festa-photo {
   display: block !important;
   width: 100% !important;
-  height: 150px !important;
-  max-height: 150px !important;
+  height: auto !important;
+  max-height: none !important;
   aspect-ratio: auto !important;
-  object-fit: cover !important;
-  object-position: center center !important;
-  border-radius: 12px !important;
-  margin: 0 auto 12px !important;
+  object-fit: contain !important;
+  border-radius: 10px !important;
+  margin: 0 auto 10px !important;
 }
 .cacha-page.cacha-page section.festas .steps h3 {
-  margin: 8px 0 6px !important;
+  font-size: 18px !important;
+  margin: 6px 0 4px !important;
+}
+.cacha-page.cacha-page section.festas .steps p {
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  margin: 0 !important;
 }
 @media (max-width: 850px) {
   .cacha-page.cacha-page section.festas .steps {
-    max-width: 420px !important;
+    max-width: 330px !important;
     gap: 12px !important;
-  }
-  .cacha-page.cacha-page section.festas .festa-photo {
-    height: 130px !important;
-    max-height: 130px !important;
   }
 }
