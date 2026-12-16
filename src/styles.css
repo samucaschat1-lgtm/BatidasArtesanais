@@ -2705,3 +2705,23 @@ body{background:radial-gradient(circle at 8% 4%,#fff9ef,transparent 28%),radial-
     to{transform:translate3d(calc(-50% - 10px),0,0)}
   }
 }
+
+/* Provas sociais: proporcao vertical natural do print (941x1671).
+   Os .webp gerados pelo bot do repo sairam quadrados (1600x1600),
+   achatando os prints; o carrossel usa os PNGs originais verticais.
+   aspect-ratio + object-fit:contain garantem que nunca distorca. */
+.cacha-page.cacha-page .testimonial-carousel .testimonial-track{
+  align-items:flex-start;
+}
+.cacha-page.cacha-page .testimonial-carousel .testimonial-track .testimonial-image{
+  height:auto !important;
+}
+.cacha-page.cacha-page .testimonial-carousel .testimonial-track .testimonial-image img{
+  display:block !important;
+  width:100% !important;
+  height:auto !important;
+  max-height:none !important;
+  aspect-ratio:941 / 1671 !important;
+  object-fit:contain !important;
+  transform:none !important;
+}
