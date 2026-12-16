@@ -2726,3 +2726,36 @@ body{background:radial-gradient(circle at 8% 4%,#fff9ef,transparent 28%),radial-
   object-fit:fill !important;
   transform:none !important;
 }
+
+/* Performance de rolagem (Samuel, 16/12/2026): engasgo ao rolar para
+   baixo e voltar para cima, principalmente nos carrosseis.
+   Causa provavel: content-visibility:auto nas secoes (com
+   contain-intrinsic-size de 700-850px, bem menor que a altura real)
+   fazia o navegador descartar e repintar/redecodificar cada secao ao
+   reentrar na tela, com salto de layout. Desligar mantem tudo pintado
+   e a rolagem fluida; imagens ja sao lazy/async e os carrosseis ja
+   pausam fora da tela via IntersectionObserver (data-active). */
+.cacha-page > section,
+.cacha-page .how, .cacha-page .testimonials, .cacha-page .bonus,
+.cacha-page .bonus-luxe, .cacha-page .secure, .cacha-page .offer,
+.cacha-page .payment, .cacha-page .risk, .cacha-page .faq,
+.cacha-page .final-cta {
+  content-visibility: visible !important;
+  contain-intrinsic-size: none !important;
+}
+/* Tracks dos carrosseis sempre compostas na GPU, sem repintura. */
+.cacha-page .marquee .marquee-track,
+.cacha-page .testimonial-carousel .testimonial-track {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+/* Sombras grandes em itens animados custam pintura a cada quadro no
+   celular; versao leve mantem o visual praticamente igual. */
+@media (max-width: 850px) {
+  .cacha-page .marquee img,
+  .cacha-page .bonus-marquee img,
+  .cacha-page .testimonial-image img {
+    box-shadow: 0 4px 12px rgba(18, 10, 5, .16) !important;
+  }
+  .cacha-page .marquee img { transition: none !important; }
+}
