@@ -221,8 +221,17 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <h2>Veja o que dizem sobre o material:</h2>
         <div className="testimonial-carousel">
           <div className="testimonial-track">
-            {[3,5,2,4,1,3,5,2,4,1].map((n,i)=><article className="quote testimonial-image" key={i}>
-              <OptimizedImage src={IMG + "depoimento-atual-" + n + "-600.webp"} alt={"Print de relato de cliente sobre as batidas de cachaças artesanais — depoimento " + n} loading="lazy" decoding="async" />
+            {[
+              ["/8D83F569-8F56-44F0-A08F-2DA9A0DA0F91.webp","Patrícia Lima"],
+              ["/2CE163D0-7965-4BBF-9263-C18007E91C61.webp","Carlos Henrique"],
+              ["/AE13F12A-D8A0-4244-8206-573E6F397E90.webp","Fernanda Rocha"],
+              ["/AB0E39F4-93F6-42AF-8014-D4BD2C6494E6.webp","Marcos Vinícius"],
+              ["/8D83F569-8F56-44F0-A08F-2DA9A0DA0F91.webp","Patrícia Lima"],
+              ["/2CE163D0-7965-4BBF-9263-C18007E91C61.webp","Carlos Henrique"],
+              ["/AE13F12A-D8A0-4244-8206-573E6F397E90.webp","Fernanda Rocha"],
+              ["/AB0E39F4-93F6-42AF-8014-D4BD2C6494E6.webp","Marcos Vinícius"],
+            ].map(([src,name],i)=><article className="quote testimonial-image" key={i}>
+              <OptimizedImage src={src} alt={"Print de relato de " + name + " sobre as +300 receitas de cachaças artesanais, batidas cremosas e licores"} loading="lazy" decoding="async" />
             </article>)}
           </div>
         </div>
