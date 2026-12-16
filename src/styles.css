@@ -2707,9 +2707,10 @@ body{background:radial-gradient(circle at 8% 4%,#fff9ef,transparent 28%),radial-
 }
 
 /* Provas sociais: proporcao vertical natural do print (941x1671).
-   Os .webp gerados pelo bot do repo sairam quadrados (1600x1600),
-   achatando os prints; o carrossel usa os PNGs originais verticais.
-   aspect-ratio + object-fit:contain garantem que nunca distorca. */
+   Os arquivos no repo sao quadrados (1600x1600) com o print vertical
+   achatado dentro; aspect-ratio 941/1671 + object-fit:fill desachata
+   o arquivo de volta a proporcao natural, sem branco em cima/baixo
+   (contain gerava as faixas brancas vistas no celular em 16/12/2026). */
 .cacha-page.cacha-page .testimonial-carousel .testimonial-track{
   align-items:flex-start;
 }
@@ -2722,6 +2723,6 @@ body{background:radial-gradient(circle at 8% 4%,#fff9ef,transparent 28%),radial-
   height:auto !important;
   max-height:none !important;
   aspect-ratio:941 / 1671 !important;
-  object-fit:contain !important;
+  object-fit:fill !important;
   transform:none !important;
 }
