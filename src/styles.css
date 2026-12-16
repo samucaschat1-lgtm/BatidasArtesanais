@@ -2675,3 +2675,33 @@ body{background:radial-gradient(circle at 8% 4%,#fff9ef,transparent 28%),radial-
     gap: 12px !important;
   }
 }
+
+/* Provas sociais: um print legível por vez no mobile, sem distorção */
+.cacha-page.cacha-page .testimonial-carousel .testimonial-track .testimonial-image{
+  width:320px;
+  flex:0 0 320px;
+}
+.cacha-page.cacha-page .testimonial-carousel .testimonial-track .testimonial-image img{
+  width:100% !important;
+  height:auto !important;
+  max-height:none !important;
+  aspect-ratio:auto !important;
+  object-fit:contain !important;
+}
+@media(max-width:640px){
+  .cacha-page.cacha-page .testimonial-carousel{
+    padding:4px 0 12px;
+  }
+  .cacha-page.cacha-page .testimonial-carousel .testimonial-track{
+    gap:20px;
+    animation-duration:46s !important;
+  }
+  .cacha-page.cacha-page .testimonial-carousel .testimonial-track .testimonial-image{
+    width:min(84vw,340px);
+    flex:0 0 min(84vw,340px);
+  }
+  @keyframes batidas-loop-forward{
+    from{transform:translate3d(0,0,0)}
+    to{transform:translate3d(calc(-50% - 10px),0,0)}
+  }
+}
