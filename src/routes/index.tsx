@@ -290,8 +290,8 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <p style={{ color: "#ffd76a", fontWeight: 700 }}>Aproveite o verão!</p>
         © 2026 — Receitas de Cachaças Artesanais, Batidas Cremosas e Licores<br/><small>Material digital educacional destinado a maiores de 18 anos. Aprecie com moderação.</small>
       </footer>
-      <a className="fixed-buy-bar" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout} aria-label="Comprar o Plano Básico por R$14,90">
-        <span className="fixed-buy-label">🥃 QUERO O BÁSICO — R$14,90</span>
+      <a className="fixed-buy-bar" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout} aria-label="Comprar o Plano Premium Kit Verão por R$29,90">
+        <span className="fixed-buy-label">🎁 QUERO O KIT VERÃO — R$29,90</span>
         <small>Pagamento único • Pix ou cartão</small>
       </a>
     </>
