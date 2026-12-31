@@ -39,38 +39,11 @@ const bonuses = [
 ];
 
 function TodayOffer() {
-  return <div className="topbar" style={{ background: "linear-gradient(90deg,#6d0f0f,#a4161a 50%,#6d0f0f)", borderBottom: "3px solid #c9a227", color: "#fff8e1" }}>EDIÇÃO DE VERÃO — VÁLIDA ATÉ 31/01/2027 — BATIDAS GELADAS PRO CHURRASCO E PRA PISCINA</div>;
+  return <div className="topbar" style={{ background: "#fff3d6", borderBottom: "1px solid #e3d3a8", color: "#6b4210", padding: "6px 12px", fontSize: 13, lineHeight: 1.35 }}>EDIÇÃO DE VERÃO — VÁLIDA ATÉ 31/01/2027</div>;
 }
 
-function XmasLights() {
-  return (
-    <div
-      className="xmas-lights"
-      aria-hidden="true"
-      style={{
-        height: 26,
-        backgroundColor: "#14301f",
-        borderBottom: "2px solid #c9a227",
-        backgroundImage:
-          "radial-gradient(circle at 12px 7px, #ff5a5a 5px, transparent 6px), radial-gradient(circle at 36px 7px, #2fbf4a 5px, transparent 6px), radial-gradient(circle at 60px 7px, #ffd23f 5px, transparent 6px), radial-gradient(circle at 24px 19px, #ffd23f 5px, transparent 6px), radial-gradient(circle at 48px 19px, #ff5a5a 5px, transparent 6px), radial-gradient(circle at 72px 19px, #2fbf4a 5px, transparent 6px)",
-        backgroundSize: "84px 26px",
-        backgroundRepeat: "repeat-x",
-      }}
-    />
-  );
-}
 
-function XmasGarland() {
-  return (
-    <div className="xmas-garland" aria-hidden="true" style={{ height: 3, maxWidth: 560, margin: "0 auto 16px", background: "linear-gradient(90deg,transparent,#c9a227 20%,#ffd76a 50%,#c9a227 80%,transparent)" }} />
-  );
-}
 
-function XmasDivider() {
-  return (
-    <div aria-hidden="true" style={{ height: 2, maxWidth: 320, margin: "0 auto 18px", background: "linear-gradient(90deg,transparent,#c9a227,transparent)" }} />
-  );
-}
 
 function Index() {
   const [basicCheckout, setBasicCheckout] = useState(CHECKOUT_BASIC);
@@ -144,9 +117,9 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
   return (
     <>
       <TodayOffer />
-      <XmasLights />
-      <section className="hero" style={{ background: "radial-gradient(ellipse at 50% 0%, #ffe9a8 0%, transparent 55%), radial-gradient(ellipse at 0% 20%, rgba(164,22,26,.10) 0%, transparent 45%), radial-gradient(ellipse at 100% 20%, rgba(20,48,31,.12) 0%, transparent 45%), linear-gradient(180deg,#fdf3d8 0%,#fbeed3 60%,#f7e8c8 100%)", borderBottom: "3px solid #c9a227" }}>
-        <XmasGarland />
+      
+      <section className="hero" style={{ background: "radial-gradient(ellipse at 50% 0%, #ffe9a8 0%, transparent 55%), linear-gradient(180deg,#fdf3d8 0%,#fbeed3 60%,#f7e8c8 100%)", borderBottom: "1px solid #e3d3a8" }}>
+        
         <div className="eyebrow">BIBLIOTECA DE CACHAÇAS ARTESANAIS</div>
         <h1><em>+300 Receitas de Cachaças Artesanais, Batidas Cremosas e Licores</em> <span>para o churrasco, a piscina e os encontros de verão</span></h1>
         <picture style={{ display: "contents" }}>
@@ -166,8 +139,8 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
           </div>
       </section>
 
-      <section className="dark-section preview" id="batidas" style={{ borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
-        <XmasGarland />
+      <section className="dark-section preview" id="batidas" style={{ borderTop: "1px solid #e3d3a8", borderBottom: "1px solid #e3d3a8" }}>
+        
         <div className="section-kicker">POR DENTRO DA BIBLIOTECA</div>
         <h2>Comece pelas cachaças artesanais com frutas</h2>
         <a className="text-link" href="#oferta">Ver os planos</a>
@@ -189,8 +162,8 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         </div>
       </section>
 
-      <section className="how section" style={{ background: "linear-gradient(180deg,#fdf6e3,#f3ead2)", borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
-        <XmasDivider />
+      <section className="how section" style={{ background: "linear-gradient(180deg,#fdf6e3,#f3ead2)", borderTop: "1px solid #e3d3a8", borderBottom: "1px solid #e3d3a8" }}>
+        
         <div className="section-kicker">O QUE VOCÊ VAI PREPARAR</div><h2>Cachaças artesanais, batidas cremosas e licores</h2>
         <div className="steps">
           {[
@@ -204,19 +177,19 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         </div>
       </section>
 
-      <section className="festas section" style={{ background: "linear-gradient(180deg,#fdf6e3,#f3ead2 55%,#eef3e4)", borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
-        <XmasGarland />
+      <section className="festas section" style={{ background: "linear-gradient(180deg,#fdf6e3,#f3ead2 55%,#eef3e4)", borderTop: "1px solid #e3d3a8", borderBottom: "1px solid #e3d3a8" }}>
+        
         <div className="section-kicker">PARA OS DIAS DE VERÃO</div>
         <h2>Um drink certo para cada momento do verão</h2>
         <div className="steps">
           <article style={{ background: "linear-gradient(180deg,#fff1d6,#ffe0ae)", border: "1px solid #d97b29", borderTop: "4px solid #d97b29" }}><OptimizedImage className="festa-photo" sizes="(max-width: 850px) 90vw, 320px" src="/Caipirinha Tropical com Limão e Hortelã-3.webp" alt="Caipirinha tropical no churrasco" width="640" height="427" loading="lazy" decoding="async" /><h3 style={{ fontSize: 21 }}>🍖 No churrasco</h3><p>Cachaças com frutas e caipirinhas para servir geladas com os amigos.</p></article>
-          <article style={{ background: "linear-gradient(180deg,#ffe9e9,#ffd2d2)", border: "1px solid #a4161a", borderTop: "4px solid #a4161a" }}><OptimizedImage className="festa-photo" sizes="(max-width: 850px) 90vw, 320px" src="/Batida cremosa na ceia de Natal.webp" alt="Batida cremosa bem gelada na piscina" width="640" height="427" loading="lazy" decoding="async" /><h3 style={{ fontSize: 21 }}>Na piscina</h3><p>Batidas cremosas de coco, morango e maracujá bem geladas pra refrescar.</p></article>
+          <article style={{ background: "linear-gradient(180deg,#fff7d6,#ffedb3)", border: "1px solid #d9a441", borderTop: "4px solid #d9a441" }}><OptimizedImage className="festa-photo" sizes="(max-width: 850px) 90vw, 320px" src="/Refresco Tropical Festivo com Maracujá-6.webp" alt="Batida cremosa bem gelada na piscina" width="640" height="427" loading="lazy" decoding="async" /><h3 style={{ fontSize: 21 }}>Na piscina</h3><p>Batidas cremosas de coco, morango e maracujá bem geladas pra refrescar.</p></article>
           <article style={{ background: "linear-gradient(180deg,#fffbe6,#ffef9e)", border: "1px solid #c9a227", borderTop: "4px solid #c9a227" }}><OptimizedImage className="festa-photo" sizes="(max-width: 850px) 90vw, 320px" src="/Licor de laranja com especiarias rústicas-4.webp" alt="Licor artesanal para o encontro com amigos" width="640" height="427" loading="lazy" decoding="async" /><h3 style={{ fontSize: 21 }}>🥂 No encontro com amigos</h3><p>Licores artesanais e drinks diferentes pra servir e impressionar.</p></article>
         </div>
       </section>
 
-      <section className="testimonials section" style={{ background: "linear-gradient(180deg,#fdf6e3,#f7e8c8)", borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
-        <XmasDivider />
+      <section className="testimonials section" style={{ background: "linear-gradient(180deg,#fdf6e3,#f7e8c8)", borderTop: "1px solid #e3d3a8", borderBottom: "1px solid #e3d3a8" }}>
+        
         <div className="section-kicker">RESULTADOS COMPARTILHADOS</div>
         <h2>Veja o que dizem sobre o material:</h2>
         <div className="testimonial-carousel">
@@ -237,8 +210,8 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         </div>
       </section>
 
-      <section className="bonus dark-section bonus-luxe" id="bonus-premium" aria-labelledby="bonus-luxe-title" style={{ borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
-        <XmasDivider />
+      <section className="bonus dark-section bonus-luxe" id="bonus-premium" aria-labelledby="bonus-luxe-title" style={{ borderTop: "1px solid #e3d3a8", borderBottom: "1px solid #e3d3a8" }}>
+        
         <div className="bonus-luxe__wrap">
           <header className="bonus-luxe__header">
             <div className="bonus-luxe__eyebrow">EXCLUSIVO DO KIT VERÃO — PLANO PREMIUM</div>
@@ -268,14 +241,14 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         </div>
       </section>
 
-      <section className="offer section offer-plans-refresh" id="oferta" style={{ background: "linear-gradient(180deg,#fdf6e3,#f7e8c8)", borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
-        <XmasGarland />
+      <section className="offer section offer-plans-refresh" id="oferta" style={{ background: "linear-gradient(180deg,#fdf6e3,#f7e8c8)", borderTop: "1px solid #e3d3a8", borderBottom: "1px solid #e3d3a8" }}>
+        
         <div className="section-kicker">ESCOLHA SUA VERSÃO</div>
         <h2>Escolha o plano que combina com você</h2>
         <div className="plans" style={{ alignItems: "stretch" }}>
-          <article className="plan featured" id="premium" aria-label="Plano Premium por R$29,90" style={{ border: "3px solid #c9a227", boxShadow: "0 18px 40px rgba(122,16,16,.15), 0 0 0 4px #fff8e1", display: "flex", flexDirection: "column" }}>
+          <article className="plan featured" id="premium" aria-label="Plano Premium por R$29,90" style={{ border: "2px solid #d9a441", boxShadow: "0 18px 40px rgba(107,66,16,.14), 0 0 0 4px #fff8e1", display: "flex", flexDirection: "column" }}>
             <div className="badge">MAIS VANTAJOSO • KIT VERÃO</div>
-            <div style={{ alignSelf: "center", background: "#fff3c4", border: "1px solid #c9a227", borderRadius: 999, padding: "8px 16px", fontWeight: 800, color: "#7a1010", margin: "0 0 18px" }}>🎁 Edição de verão: batidas geladas pro churrasco e pra piscina</div>
+            <div style={{ alignSelf: "center", background: "#fff3c4", border: "1px solid #c9a227", borderRadius: 999, padding: "8px 16px", fontWeight: 800, color: "#6b4210", margin: "0 0 18px" }}>🎁 Edição de verão: batidas geladas pro churrasco e pra piscina</div>
             <div className="hero-visual premium-plan-art">
               <OptimizedImage className="premium-plan-art__image" sizes="(max-width: 520px) calc(100vw - 72px), 500px" src={PREMIUM_ART} alt="Kit Premium de receitas artesanais com cinco bônus" loading="lazy" decoding="async"/>
             </div>
@@ -312,9 +285,8 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
       </section>
 
       <FAQ />
-      <section className="final-cta" style={{ background: "linear-gradient(180deg,#14301f,#0f2417)", borderTop: "3px solid #c9a227" }}><XmasGarland /><h2>Qual vai ser a primeira receita na sua casa?</h2><p style={{ color: "#ffd76a", fontWeight: 700, margin: "0 auto 22px", maxWidth: 640 }}>Churrasco • Piscina • Verão — garanta o Kit Verão</p><a className="cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT VERÃO POR R$29,90</a><small className="cta-note">Compra segura • Pagamento único • Pix ou cartão</small></section>
-      <div aria-hidden="true" style={{ height: 3, background: "linear-gradient(90deg,transparent,#c9a227,transparent)" }} />
-      <footer style={{ borderTop: "3px solid #c9a227" }}>
+      <section className="final-cta" style={{ background: "linear-gradient(180deg,#5a3a17,#402812)", borderTop: "1px solid #e3d3a8" }}><h2>Qual vai ser a primeira receita na sua casa?</h2><p style={{ color: "#ffd76a", fontWeight: 700, margin: "0 auto 22px", maxWidth: 640 }}>Churrasco • Piscina • Verão — garanta o Kit Verão</p><a className="cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT VERÃO POR R$29,90</a><small className="cta-note">Compra segura • Pagamento único • Pix ou cartão</small></section>
+      <footer style={{ borderTop: "1px solid #e3d3a8" }}>
         <p style={{ color: "#ffd76a", fontWeight: 700 }}>Aproveite o verão!</p>
         © 2026 — Receitas de Cachaças Artesanais, Batidas Cremosas e Licores<br/><small>Material digital educacional destinado a maiores de 18 anos. Aprecie com moderação.</small>
       </footer>
@@ -339,7 +311,7 @@ function FAQ() {
   ];
   return (
     <section className="faq section">
-      <XmasDivider />
+      
       <div className="section-kicker">DÚVIDAS FREQUENTES</div>
       <h2>Perguntas frequentes</h2>
       {items.map(([q, a]) => (
