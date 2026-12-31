@@ -20,10 +20,10 @@ export const Route = createFileRoute("/")({
       { rel: "preload", as: "image", media: "(width > 520px)", type: "image/webp", imageSrcSet: responsiveSource("/Mockup Rústico da Biblioteca de Cachaças.webp"), imageSizes: "(max-width: 520px) 90vw, 560px", href: "/Mockup Rústico da Biblioteca de Cachaças.webp", fetchPriority: "high" },
     ],
     meta: [
-      { title: "+300 Receitas de Cachaças Artesanais, Batidas Cremosas e Licores para o churrasco, a ceia e o Réveillon" },
-      { name: "description", content: "Mais de 300 receitas de cachaças artesanais, batidas cremosas e licores para o churrasco, a ceia de Natal e o Réveillon. Básico com 80 videoaulas; Premium com 200 videoaulas e cinco bônus exclusivos." },
-      { property: "og:title", content: "+300 Receitas de Cachaças Artesanais, Batidas Cremosas e Licores para o churrasco, a ceia e o Réveillon" },
-      { property: "og:description", content: "Aprenda a preparar cachaças com frutas, batidas cremosas e licores em casa para o churrasco, a ceia de Natal e o Réveillon." },
+      { title: "+300 Receitas de Cachaças Artesanais, Batidas Cremosas e Licores para o churrasco, a piscina e os encontros de verão" },
+      { name: "description", content: "Mais de 300 receitas de cachaças artesanais, batidas cremosas e licores para o churrasco, a piscina e os encontros de verão. Básico com 80 videoaulas; Premium com 200 videoaulas e cinco bônus exclusivos." },
+      { property: "og:title", content: "+300 Receitas de Cachaças Artesanais, Batidas Cremosas e Licores para o churrasco, a piscina e os encontros de verão" },
+      { property: "og:description", content: "Aprenda a preparar cachaças com frutas, batidas cremosas e licores em casa para o churrasco, a piscina e os encontros de verão." },
       { property: "og:type", content: "website" },
     ],
   }),
@@ -39,7 +39,7 @@ const bonuses = [
 ];
 
 function TodayOffer() {
-  return <div className="topbar" style={{ background: "linear-gradient(90deg,#6d0f0f,#a4161a 50%,#6d0f0f)", borderBottom: "3px solid #c9a227", color: "#fff8e1" }}>OFERTA DE FIM DE ANO — VÁLIDA ATÉ 31/12/2026</div>;
+  return <div className="topbar" style={{ background: "linear-gradient(90deg,#6d0f0f,#a4161a 50%,#6d0f0f)", borderBottom: "3px solid #c9a227", color: "#fff8e1" }}>EDIÇÃO DE VERÃO — BATIDAS GELADAS PRO CHURRASCO E PRA PISCINA</div>;
 }
 
 function XmasLights() {
@@ -148,16 +148,16 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
       <section className="hero" style={{ background: "radial-gradient(ellipse at 50% 0%, #ffe9a8 0%, transparent 55%), radial-gradient(ellipse at 0% 20%, rgba(164,22,26,.10) 0%, transparent 45%), radial-gradient(ellipse at 100% 20%, rgba(20,48,31,.12) 0%, transparent 45%), linear-gradient(180deg,#fdf3d8 0%,#fbeed3 60%,#f7e8c8 100%)", borderBottom: "3px solid #c9a227" }}>
         <XmasGarland />
         <div className="eyebrow">BIBLIOTECA DE CACHAÇAS ARTESANAIS</div>
-        <h1><em>+300 Receitas de Cachaças Artesanais, Batidas Cremosas e Licores</em> <span>para o churrasco, a ceia e o Réveillon</span></h1>
+        <h1><em>+300 Receitas de Cachaças Artesanais, Batidas Cremosas e Licores</em> <span>para o churrasco, a piscina e os encontros de verão</span></h1>
         <picture style={{ display: "contents" }}>
           <source media={MOBILE_HERO_MEDIA} type="image/avif" srcSet={MOBILE_HERO_SOURCES} sizes="90vw" />
           <OptimizedImage sizes="(max-width: 520px) 90vw, 560px" className="hero-mockup" src="/Mockup Rústico da Biblioteca de Cachaças.webp" width="1254" height="1254" fetchPriority="high" decoding="async" alt="Capa da biblioteca digital de receitas artesanais" />
         </picture>
-        <p className="lead"><strong>+300 receitas prontas para imprimir ou consultar no celular — para o churrasco, a ceia de Natal e o Réveillon.</strong> No Kit Festas (Premium), você ainda recebe <strong>200 videoaulas para acompanhar cada passo do preparo</strong> e <strong>5 bônus exclusivos</strong>.</p>
+        <p className="lead"><strong>+300 receitas prontas para imprimir ou consultar no celular — para o churrasco, a piscina e os encontros de verão.</strong> No Kit Verão (Premium), você ainda recebe <strong>200 videoaulas para acompanhar cada passo do preparo</strong> e <strong>5 bônus exclusivos</strong>.</p>
         <ul className="checks">
           <li>Cachaças artesanais com frutas e especiarias</li><li>Batidas cremosas de coco, morango e maracujá</li><li>Licores artesanais, como o de laranja com especiarias</li><li>Material digital para consultar no celular ou imprimir</li>
         </ul>
-          <a className="cta cta-premium" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a>
+          <a className="cta cta-premium" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT VERÃO POR R$29,90</a>
           <p className="purchase-assurance">🔒 Pagamento seguro pelo GGCheckout · 📱 Material 100% digital · ✓ Garantia de 7 dias</p>
           <div className="micro trust-micro">
             <span>📱 Digital no celular</span>
@@ -206,12 +206,12 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
 
       <section className="festas section" style={{ background: "linear-gradient(180deg,#fdf6e3,#f3ead2 55%,#eef3e4)", borderTop: "3px solid #c9a227", borderBottom: "3px solid #c9a227" }}>
         <XmasGarland />
-        <div className="section-kicker">PARA AS FESTAS DE FIM DE ANO</div>
-        <h2>Um drink certo para cada momento das festas</h2>
+        <div className="section-kicker">PARA OS DIAS DE VERÃO</div>
+        <h2>Um drink certo para cada momento do verão</h2>
         <div className="steps">
           <article style={{ background: "linear-gradient(180deg,#fff1d6,#ffe0ae)", border: "1px solid #d97b29", borderTop: "4px solid #d97b29" }}><OptimizedImage className="festa-photo" sizes="(max-width: 850px) 90vw, 320px" src="/Caipirinha Tropical com Limão e Hortelã-3.webp" alt="Caipirinha tropical no churrasco" width="640" height="427" loading="lazy" decoding="async" /><h3 style={{ fontSize: 21 }}>🍖 No churrasco</h3><p>Cachaças com frutas e caipirinhas para servir geladas com os amigos.</p></article>
-          <article style={{ background: "linear-gradient(180deg,#ffe9e9,#ffd2d2)", border: "1px solid #a4161a", borderTop: "4px solid #a4161a" }}><OptimizedImage className="festa-photo" sizes="(max-width: 850px) 90vw, 320px" src="/Batida cremosa na ceia de Natal.webp" alt="Batida cremosa na ceia de Natal" width="640" height="427" loading="lazy" decoding="async" /><h3 style={{ fontSize: 21 }}>Na ceia de Natal</h3><p>Batidas cremosas de coco, morango e maracujá para a mesa da ceia.</p></article>
-          <article style={{ background: "linear-gradient(180deg,#fffbe6,#ffef9e)", border: "1px solid #c9a227", borderTop: "4px solid #c9a227" }}><OptimizedImage className="festa-photo" sizes="(max-width: 850px) 90vw, 320px" src="/Licor de laranja com especiarias rústicas-4.webp" alt="Licor artesanal para o brinde de Réveillon" width="640" height="427" loading="lazy" decoding="async" /><h3 style={{ fontSize: 21 }}>🥂 No Réveillon</h3><p>Licores artesanais e drinks diferentes para o brinde da virada.</p></article>
+          <article style={{ background: "linear-gradient(180deg,#ffe9e9,#ffd2d2)", border: "1px solid #a4161a", borderTop: "4px solid #a4161a" }}><OptimizedImage className="festa-photo" sizes="(max-width: 850px) 90vw, 320px" src="/Batida cremosa na ceia de Natal.webp" alt="Batida cremosa bem gelada na piscina" width="640" height="427" loading="lazy" decoding="async" /><h3 style={{ fontSize: 21 }}>Na piscina</h3><p>Batidas cremosas de coco, morango e maracujá bem geladas pra refrescar.</p></article>
+          <article style={{ background: "linear-gradient(180deg,#fffbe6,#ffef9e)", border: "1px solid #c9a227", borderTop: "4px solid #c9a227" }}><OptimizedImage className="festa-photo" sizes="(max-width: 850px) 90vw, 320px" src="/Licor de laranja com especiarias rústicas-4.webp" alt="Licor artesanal para o encontro com amigos" width="640" height="427" loading="lazy" decoding="async" /><h3 style={{ fontSize: 21 }}>🥂 No encontro com amigos</h3><p>Licores artesanais e drinks diferentes pra servir e impressionar.</p></article>
         </div>
       </section>
 
@@ -241,7 +241,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <XmasDivider />
         <div className="bonus-luxe__wrap">
           <header className="bonus-luxe__header">
-            <div className="bonus-luxe__eyebrow">EXCLUSIVO DO KIT FESTAS — PLANO PREMIUM</div>
+            <div className="bonus-luxe__eyebrow">EXCLUSIVO DO KIT VERÃO — PLANO PREMIUM</div>
             <h2 id="bonus-luxe-title">5 bônus para preparar, conservar e servir suas bebidas</h2>
             <p>Mais ideias, cuidados e técnicas para preparar tudo em casa.</p>
           </header>
@@ -262,7 +262,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
           <div className="bonus-luxe__footer">
             <div className="bonus-luxe__footer-copy">
               <span className="bonus-luxe__gift" aria-hidden="true">🎁</span>
-              <div><strong>Os 5 bônus já estão no Kit Festas</strong><span>Conteúdo extra para deixar seu kit mais completo.</span></div>
+              <div><strong>Os 5 bônus já estão no Kit Verão</strong><span>Conteúdo extra para deixar seu kit mais completo.</span></div>
             </div>
           </div>
         </div>
@@ -274,16 +274,16 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
         <h2>Escolha o plano que combina com você</h2>
         <div className="plans" style={{ alignItems: "stretch" }}>
           <article className="plan featured" id="premium" aria-label="Plano Premium por R$29,90" style={{ border: "3px solid #c9a227", boxShadow: "0 18px 40px rgba(122,16,16,.15), 0 0 0 4px #fff8e1", display: "flex", flexDirection: "column" }}>
-            <div className="badge">MAIS VANTAJOSO • KIT FESTAS DE NATAL/RÉVEILLON</div>
-            <div style={{ alignSelf: "center", background: "#fff3c4", border: "1px solid #c9a227", borderRadius: 999, padding: "8px 16px", fontWeight: 800, color: "#7a1010", margin: "0 0 18px" }}>🎁 Presente ideal de Natal/Réveillon</div>
+            <div className="badge">MAIS VANTAJOSO • KIT VERÃO</div>
+            <div style={{ alignSelf: "center", background: "#fff3c4", border: "1px solid #c9a227", borderRadius: 999, padding: "8px 16px", fontWeight: 800, color: "#7a1010", margin: "0 0 18px" }}>🎁 Edição de verão: batidas geladas pro churrasco e pra piscina</div>
             <div className="hero-visual premium-plan-art">
               <OptimizedImage className="premium-plan-art__image" sizes="(max-width: 520px) calc(100vw - 72px), 500px" src={PREMIUM_ART} alt="Kit Premium de receitas artesanais com cinco bônus" loading="lazy" decoding="async"/>
             </div>
-            <h3>PLANO PREMIUM — KIT FESTAS</h3>
-            <p className="plan-subtitle">Kit Festas de Natal/Réveillon: +300 receitas, 200 videoaulas e 5 bônus exclusivos</p>
+            <h3>PLANO PREMIUM — KIT VERÃO</h3>
+            <p className="plan-subtitle">Kit Verão: +300 receitas, 200 videoaulas e 5 bônus exclusivos</p>
             <div className="plan-premium-benefit">🎁 5 BÔNUS EXCLUSIVOS INCLUSOS</div>
             <ul className="checks">
-              <li><strong>Seleção para o churrasco, a ceia de Natal e o Réveillon</strong></li>
+              <li><strong>Seleção para o churrasco, a piscina e os encontros de verão</strong></li>
               <li><strong>Mais de 300 receitas</strong> de cachaças artesanais, batidas cremosas e licores</li>
               <li><strong>200 videoaulas</strong> passo a passo — 120 aulas a mais que o Básico</li>
               <li><strong>5 bônus exclusivos:</strong> higiene e conservação, precificação, drinks, madeiras e harmonização. <a className="plan-bonus-link" href="#bonus-premium">Ver todos os bônus</a></li>
@@ -292,7 +292,7 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
             </ul>
             <div className="price">R$29,90</div>
             <p className="purchase-assurance">Pagamento único · Acesso digital após confirmação · Garantia de 7 dias</p>
-            <a className="cta plan-choice-cta" style={{ marginTop: "auto" }} href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a>
+            <a className="cta plan-choice-cta" style={{ marginTop: "auto" }} href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT VERÃO POR R$29,90</a>
           </article>
           <article className="plan simple" id="basico" aria-label="Plano Básico por R$14,90" style={{ display: "flex", flexDirection: "column" }}>
             <h3>PLANO BÁSICO</h3>
@@ -312,10 +312,10 @@ const OfferContent = memo(function OfferContent({ basicCheckout, premiumCheckout
       </section>
 
       <FAQ />
-      <section className="final-cta" style={{ background: "linear-gradient(180deg,#14301f,#0f2417)", borderTop: "3px solid #c9a227" }}><XmasGarland /><h2>Qual vai ser a primeira receita na sua casa?</h2><p style={{ color: "#ffd76a", fontWeight: 700, margin: "0 auto 22px", maxWidth: 640 }}>Natal • Réveillon • Churrasco — garanta o Kit Festas antes de 31/12</p><a className="cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT FESTAS POR R$29,90</a><small className="cta-note">Compra segura • Pagamento único • Pix ou cartão</small></section>
+      <section className="final-cta" style={{ background: "linear-gradient(180deg,#14301f,#0f2417)", borderTop: "3px solid #c9a227" }}><XmasGarland /><h2>Qual vai ser a primeira receita na sua casa?</h2><p style={{ color: "#ffd76a", fontWeight: 700, margin: "0 auto 22px", maxWidth: 640 }}>Churrasco • Piscina • Verão — garanta o Kit Verão</p><a className="cta" href={premiumCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout}>🎁 QUERO O KIT VERÃO POR R$29,90</a><small className="cta-note">Compra segura • Pagamento único • Pix ou cartão</small></section>
       <div aria-hidden="true" style={{ height: 3, background: "linear-gradient(90deg,transparent,#c9a227,transparent)" }} />
       <footer style={{ borderTop: "3px solid #c9a227" }}>
-        <p style={{ color: "#ffd76a", fontWeight: 700 }}>Boas festas!</p>
+        <p style={{ color: "#ffd76a", fontWeight: 700 }}>Aproveite o verão!</p>
         © 2026 — Receitas de Cachaças Artesanais, Batidas Cremosas e Licores<br/><small>Material digital educacional destinado a maiores de 18 anos. Aprecie com moderação.</small>
       </footer>
       <a className="fixed-buy-bar" href={basicCheckout} onClickCapture={prepareCheckout} onAuxClickCapture={prepareCheckout} aria-label="Comprar o Plano Básico por R$14,90">
@@ -330,7 +330,7 @@ function FAQ() {
   const items = [
     ["Preciso ter experiência para acompanhar?","Não. As receitas e as videoaulas passo a passo ajudam você a acompanhar o preparo, mesmo começando do zero."],
     ["Quais sabores vou encontrar?","Nos dois planos você encontra cachaças artesanais com frutas, batidas cremosas como as de coco e maracujá e licores como o de laranja com especiarias."],
-    ["Qual a diferença entre Básico e Premium?","O Básico de R$14,90 inclui mais de 300 receitas e 80 videoaulas passo a passo. O Premium — Kit Festas de Natal/Réveillon — de R$29,90 inclui as mesmas receitas, 200 videoaulas no total e cinco bônus exclusivos. Ambos são digitais e têm pagamento único."],
+    ["Qual a diferença entre Básico e Premium?","O Básico de R$14,90 inclui mais de 300 receitas e 80 videoaulas passo a passo. O Premium — Kit Verão — de R$29,90 inclui as mesmas receitas, 200 videoaulas no total e cinco bônus exclusivos. Ambos são digitais e têm pagamento único."],
     ["Vou receber garrafas ou um livro físico?","Não. O produto é 100% digital."],
     ["Como recebo o material?","Após a confirmação do pagamento, o GGCheckout envia o link de acesso para o e-mail usado na compra. Com esse link você entra na área de membros (/membros) e consulta as receitas e videoaulas no celular ou no computador."],
     ["Não recebi o acesso. O que faço?","Confira a caixa de spam do e-mail usado na compra. Se não encontrar o e-mail com o link de acesso, solicite o reenvio pela plataforma GGCheckout, onde a compra foi feita, usando o e-mail da compra."],
