@@ -39,7 +39,7 @@ const bonuses = [
 ];
 
 function TodayOffer() {
-  return <div className="topbar" style={{ background: "linear-gradient(90deg,#6d0f0f,#a4161a 50%,#6d0f0f)", borderBottom: "3px solid #c9a227", color: "#fff8e1" }}>EDIÇÃO DE VERÃO — BATIDAS GELADAS PRO CHURRASCO E PRA PISCINA</div>;
+  return <div className="topbar" style={{ background: "linear-gradient(90deg,#6d0f0f,#a4161a 50%,#6d0f0f)", borderBottom: "3px solid #c9a227", color: "#fff8e1" }}>EDIÇÃO DE VERÃO — VÁLIDA ATÉ 31/01/2027 — BATIDAS GELADAS PRO CHURRASCO E PRA PISCINA</div>;
 }
 
 function XmasLights() {
