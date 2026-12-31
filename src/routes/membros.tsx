@@ -73,7 +73,7 @@ function MembersArea() {
       </header>
 
       <div aria-hidden="true" style={{ textAlign: "center", background: "linear-gradient(90deg,#6d0f0f,#a4161a 50%,#6d0f0f)", color: "#fff8e1", borderBottom: "3px solid #c9a227", padding: "10px 16px", fontWeight: 800, fontSize: 14 }}>
-        Boas festas! Kit Festas de Natal/Réveillon
+        Aproveite o verão! Kit Verão
       </div>
       <div className={`members-shell ${sidebarOpen ? "sidebar-open" : ""}`}>
         <aside className="members-sidebar">
