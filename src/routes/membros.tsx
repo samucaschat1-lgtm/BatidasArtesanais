@@ -26,7 +26,7 @@ const recipes = [
   { id: 9, title: "Caipirinha tradicional de limão", category: "Caipirinhas", tag: "BÁSICO", desc: "O clássico, com o ponto certo do limão." },
   { id: 10, title: "Caipirinha tropical com hortelã", category: "Caipirinhas", tag: "BÁSICO", desc: "Receita passo a passo com medidas exatas." },
   { id: 11, title: "Infusão frutada com especiarias", category: "Infusões", tag: "PREMIUM", desc: "Receita + videoaula passo a passo." },
-  { id: 12, title: "Drink festivo de maracujá", category: "Drinks", tag: "PREMIUM", desc: "Receita + videoaula passo a passo." },
+  { id: 12, title: "Drink de verão de maracujá", category: "Drinks", tag: "PREMIUM", desc: "Receita + videoaula passo a passo." },
 ];
 
 const categories = ["Todas", "Cachaças com frutas", "Batidas cremosas", "Licores", "Caipirinhas", "Infusões", "Drinks"];
@@ -72,7 +72,7 @@ function MembersArea() {
         </div>
       </header>
 
-      <div aria-hidden="true" style={{ textAlign: "center", background: "linear-gradient(90deg,#6d0f0f,#a4161a 50%,#6d0f0f)", color: "#fff8e1", borderBottom: "3px solid #c9a227", padding: "10px 16px", fontWeight: 800, fontSize: 14 }}>
+      <div aria-hidden="true" style={{ textAlign: "center", background: "#f7ead2", color: "#5a3a17", borderBottom: "1px solid #e3d3a8", padding: "8px 16px", fontWeight: 800, fontSize: 14 }}>
         Aproveite o verão! Kit Verão
       </div>
       <div className={`members-shell ${sidebarOpen ? "sidebar-open" : ""}`}>
@@ -99,7 +99,7 @@ function MembersArea() {
         <section className="members-content" id="inicio">
           <div className="members-welcome">
             <div>
-              <span className="members-kicker">BIBLIOTECA DIGITAL — KIT FESTAS</span>
+              <span className="members-kicker">BIBLIOTECA DIGITAL — KIT VERÃO</span>
               <h1>Olá, bem-vindo à sua área de membros! 🥃</h1>
               <p>Explore as +300 receitas de cachaças artesanais, batidas cremosas e licores, com videoaulas passo a passo. Consulte no celular ou imprima suas favoritas.</p>
               <p><strong>Acesso liberado após a confirmação do pagamento — o link chega no e-mail da compra.</strong></p>
