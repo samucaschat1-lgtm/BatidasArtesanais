@@ -39,7 +39,7 @@ const bonuses = [
 ];
 
 function TodayOffer() {
-  return <div className="topbar" style={{ background: "#fff3d6", borderBottom: "1px solid #e3d3a8", color: "#6b4210", padding: "6px 12px", fontSize: 13, lineHeight: 1.35 }}>EDIÇÃO DE VERÃO — VÁLIDA ATÉ 31/01/2027</div>;
+  return <div className="topbar" style={{ background: "#5b3413", borderBottom: "1px solid #5b3413", color: "#fff7e6", padding: "6px 12px", fontSize: 13, lineHeight: 1.35 }}>EDIÇÃO DE VERÃO — VÁLIDA ATÉ 31/01/2027</div>;
 }
 
 
